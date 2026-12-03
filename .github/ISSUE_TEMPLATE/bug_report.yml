@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a defect in AgentContain validation, runtime verification, benchmarking, or verdict semantics.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Bug Summary
+      description: Clear description of what happened vs. expected fail-closed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `agentcontain doctor --json` (sanitize any sensitive local paths), Python version, OS, and kernel release.
+      placeholder: |
+        - AgentContain version: 0.1.0
+        - OS / Kernel: Ubuntu 24.04 / ...
+        - Python: 3.12.x
+        - Runtime mode: rootless Docker
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: Exact CLI invocation and minimal synthetic YAML contract.
+    validations:
+      required: true

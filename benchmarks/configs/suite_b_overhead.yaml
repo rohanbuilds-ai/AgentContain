@@ -1,0 +1,16 @@
+# M5 Suite B: Matched Hardened Baseline vs Incremental End-to-End Verification Cost Configuration
+suite: overhead
+contract_path: examples/contracts/m3_demo_strict.yaml
+repetitions: 15
+warmups: 1
+interleaved: true
+max_failures: 2
+requires_allow_live: true
+requires_allow_resource_experiments: false
+docker_socket: auto-rootless ($XDG_RUNTIME_DIR/docker.sock)
+lab_root: $HOME/agentcontain-lab
+cli_invocation: >
+  agentcontain bench examples/contracts/m3_demo_strict.yaml
+  --suite overhead --warmups 1 --repetitions 15 --allow-live
+  --output benchmarks/results/suite_b_overhead.json
+  --csv-output benchmarks/summaries/suite_b_overhead.csv --force

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Reporting
+    url: https://github.com/rohanbuilds-ai/AgentContain/security/advisories/new
+    about: Please use private Security Advisories rather than public issues for security vulnerabilities.

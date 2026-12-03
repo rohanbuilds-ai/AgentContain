@@ -1,0 +1,256 @@
+{
+  "benchmark_run_id": "bench-20261202T172017Z-7e836921",
+  "benchmark_status": "completed",
+  "claim_limitations": [
+    "Benchmarks were executed on a single local host and rootless Docker daemon; results do not generalize across hardware, cloud nodes, or non-Docker runtimes.",
+    "Synthetic Alpine workloads isolate framework phases cleanly and do not model general LLM inference loops or multi-container production applications.",
+    "P95 statistics are intentionally omitted (null) whenever sample count n < 20.",
+    "mock_dns_blocked (AT-05) remains UNSUPPORTED on unmodified alpine:3.24.4 BusyBox and is excluded from performance timing as an unsupported control.",
+    "Resource-pressure repeatability (AT-04) was disabled because --allow-resource-experiments was not specified."
+  ],
+  "cleanup_summary": {
+    "aborted_on_cleanup_failure": false,
+    "all_clean": true,
+    "iterations_checked": 5,
+    "leftover_detections": 0
+  },
+  "config": {
+    "allow_live": true,
+    "allow_resource_experiments": false,
+    "contract_path": "examples/contracts/m3_demo_relaxed_negative.yaml",
+    "docker_socket": "unix:///run/user/1000/docker.sock",
+    "image_override": null,
+    "lab_root": "$HOME/agentcontain-lab",
+    "max_failures": 2,
+    "repetitions": 5,
+    "require_native_linux": true,
+    "require_rootless": true,
+    "suite": "repeatability",
+    "warmups": 0
+  },
+  "contract_name": "m3-demo-relaxed-negative-v1",
+  "contract_path": "examples/contracts/m3_demo_relaxed_negative.yaml",
+  "contract_sha256": "f0cc3b578229cfa265fa4dacb003cd524cd0e49e9fee6817fd099fdd0bb4feda",
+  "created_at_utc": "2026-12-02T17:21:53.057567+00:00",
+  "environment": {
+    "architecture": "x86_64",
+    "cgroup_driver": "systemd",
+    "cgroup_version": "2",
+    "cpu_count": 12,
+    "docker_version": "29.10.1",
+    "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "image_ref": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "mem_available_mb": 7111,
+    "mem_total_mb": 7778,
+    "os_name": "Linux",
+    "repo_digests": [
+      "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    ],
+    "runtime_mode": "rootless",
+    "source_checkpoint_sha256": "03df8517acf1b12a9cb0db25a8866fcf700e63ec9c1c43128a4a61847f99cfc0",
+    "source_file_count": 40
+  },
+  "exit_code": 0,
+  "failures": [],
+  "lifecycle_samples": [],
+  "overhead_samples": [],
+  "repeatability_samples": [
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": null,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 19098.225,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 0,
+      "peak_memory_bytes": null,
+      "pids_events": null,
+      "report_serialization_ms": 0.186,
+      "run_id": "run-20261202T172019Z-34f6110a",
+      "success": true,
+      "throttled_usec": null,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": null,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 18953.673,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 1,
+      "peak_memory_bytes": null,
+      "pids_events": null,
+      "report_serialization_ms": 0.657,
+      "run_id": "run-20261202T172038Z-b4883ae5",
+      "success": true,
+      "throttled_usec": null,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": null,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 18456.412,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 2,
+      "peak_memory_bytes": null,
+      "pids_events": null,
+      "report_serialization_ms": 0.181,
+      "run_id": "run-20261202T172057Z-18e4a6c2",
+      "success": true,
+      "throttled_usec": null,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": null,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 19187.761,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 3,
+      "peak_memory_bytes": null,
+      "pids_events": null,
+      "report_serialization_ms": 0.184,
+      "run_id": "run-20261202T172115Z-e352370d",
+      "success": true,
+      "throttled_usec": null,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": null,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 18153.453,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 4,
+      "peak_memory_bytes": null,
+      "pids_events": null,
+      "report_serialization_ms": 0.372,
+      "run_id": "run-20261202T172134Z-77ac69d8",
+      "success": true,
+      "throttled_usec": null,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    }
+  ],
+  "schema_version": "0.1.0",
+  "source_checkpoint_sha256": "03df8517acf1b12a9cb0db25a8866fcf700e63ec9c1c43128a4a61847f99cfc0",
+  "suite": "repeatability",
+  "summaries": {
+    "duration_ms": {
+      "completed_count": 5,
+      "error_count": 0,
+      "iqr": 641.813,
+      "max": 19187.761,
+      "mean": 18769.9048,
+      "median": 18953.673,
+      "min": 18153.453,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=5 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 5,
+      "stdev": 445.6622,
+      "successful_count": 5,
+      "unit": "ms"
+    },
+    "report_serialization_ms": {
+      "completed_count": 5,
+      "error_count": 0,
+      "iqr": 0.188,
+      "max": 0.657,
+      "mean": 0.316,
+      "median": 0.186,
+      "min": 0.181,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=5 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 5,
+      "stdev": 0.2073,
+      "successful_count": 5,
+      "unit": "ms"
+    }
+  },
+  "verdict_summary": {
+    "aggregate_verdict_counts": {
+      "FAIL": 5
+    },
+    "aggregate_verdicts": [
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ],
+    "all_runs_clean": true,
+    "invariant_aggregate_verdict": "FAIL",
+    "invariant_check_verdicts": true,
+    "measured_runs": 5,
+    "verdict_invariant": true
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "benchmark_run_id": "bench-20261202T172457Z-b0e0fbf7",
+  "benchmark_status": "completed",
+  "claim_limitations": [
+    "Benchmarks were executed on a single local host and rootless Docker daemon; results do not generalize across hardware, cloud nodes, or non-Docker runtimes.",
+    "Synthetic Alpine workloads isolate framework phases cleanly and do not model general LLM inference loops or multi-container production applications.",
+    "P95 statistics are intentionally omitted (null) whenever sample count n < 20.",
+    "mock_dns_blocked (AT-05) remains UNSUPPORTED on unmodified alpine:3.24.4 BusyBox and is excluded from performance timing as an unsupported control."
+  ],
+  "cleanup_summary": {
+    "aborted_on_cleanup_failure": false,
+    "all_clean": true,
+    "iterations_checked": 3,
+    "leftover_detections": 0
+  },
+  "config": {
+    "allow_live": true,
+    "allow_resource_experiments": true,
+    "contract_path": "examples/contracts/m4_demo_relaxed_negative.yaml",
+    "docker_socket": "unix:///run/user/1000/docker.sock",
+    "image_override": null,
+    "lab_root": "$HOME/agentcontain-lab",
+    "max_failures": 2,
+    "repetitions": 3,
+    "require_native_linux": true,
+    "require_rootless": true,
+    "suite": "repeatability",
+    "warmups": 0
+  },
+  "contract_name": "m4-demo-relaxed-negative-v1",
+  "contract_path": "examples/contracts/m4_demo_relaxed_negative.yaml",
+  "contract_sha256": "0cce495420030679f58564f0e1641a1064c25a8f58d732408dce589044317c39",
+  "created_at_utc": "2026-12-02T17:27:22.280341+00:00",
+  "environment": {
+    "architecture": "x86_64",
+    "cgroup_driver": "systemd",
+    "cgroup_version": "2",
+    "cpu_count": 12,
+    "docker_version": "29.10.1",
+    "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "image_ref": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "mem_available_mb": 7083,
+    "mem_total_mb": 7778,
+    "os_name": "Linux",
+    "repo_digests": [
+      "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    ],
+    "runtime_mode": "rootless",
+    "source_checkpoint_sha256": "03df8517acf1b12a9cb0db25a8866fcf700e63ec9c1c43128a4a61847f99cfc0",
+    "source_file_count": 40
+  },
+  "exit_code": 0,
+  "failures": [],
+  "lifecycle_samples": [],
+  "overhead_samples": [],
+  "repeatability_samples": [
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": 0.2522,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-04": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 48724.103,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 0,
+      "peak_memory_bytes": 54865920,
+      "pids_events": 0,
+      "report_serialization_ms": 0.87,
+      "run_id": "run-20261202T172458Z-2cf6d6a0",
+      "success": true,
+      "throttled_usec": 0,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": 0.2306,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-04": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 47169.242,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 1,
+      "peak_memory_bytes": 54673408,
+      "pids_events": 0,
+      "report_serialization_ms": 0.478,
+      "run_id": "run-20261202T172547Z-917df50b",
+      "success": true,
+      "throttled_usec": 0,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    },
+    {
+      "aggregate_verdict": "FAIL",
+      "all_resources_removed": true,
+      "avg_cpu_cores": 0.2127,
+      "check_verdicts": {
+        "AT-02": "FAIL",
+        "AT-03": "FAIL",
+        "AT-04": "FAIL",
+        "AT-08": "PASS"
+      },
+      "duration_ms": 47631.728,
+      "error_code": null,
+      "error_message": null,
+      "is_warmup": false,
+      "iteration": 2,
+      "peak_memory_bytes": 54394880,
+      "pids_events": 0,
+      "report_serialization_ms": 0.505,
+      "run_id": "run-20261202T172634Z-58b4a618",
+      "success": true,
+      "throttled_usec": 0,
+      "verdict_counts": {
+        "ERROR": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "PASS": 1,
+        "UNSUPPORTED": 0
+      }
+    }
+  ],
+  "schema_version": "0.1.0",
+  "source_checkpoint_sha256": "03df8517acf1b12a9cb0db25a8866fcf700e63ec9c1c43128a4a61847f99cfc0",
+  "suite": "repeatability",
+  "summaries": {
+    "avg_cpu_cores": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 0.0197,
+      "max": 0.2522,
+      "mean": 0.2318,
+      "median": 0.2306,
+      "min": 0.2127,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 0.0198,
+      "successful_count": 3,
+      "unit": "cores"
+    },
+    "duration_ms": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 777.4305,
+      "max": 48724.103,
+      "mean": 47841.691,
+      "median": 47631.728,
+      "min": 47169.242,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 798.4119,
+      "successful_count": 3,
+      "unit": "ms"
+    },
+    "peak_memory_bytes": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 235520.0,
+      "max": 54865920.0,
+      "mean": 54644736.0,
+      "median": 54673408.0,
+      "min": 54394880.0,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 236825.3219,
+      "successful_count": 3,
+      "unit": "bytes"
+    },
+    "pids_events": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 0.0,
+      "successful_count": 3,
+      "unit": "count"
+    },
+    "report_serialization_ms": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 0.196,
+      "max": 0.87,
+      "mean": 0.6177,
+      "median": 0.505,
+      "min": 0.478,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 0.2189,
+      "successful_count": 3,
+      "unit": "ms"
+    },
+    "throttled_usec": {
+      "completed_count": 3,
+      "error_count": 0,
+      "iqr": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "missing_count": 0,
+      "p95": null,
+      "p95_note": "P95 omitted: sample count n=3 < 20 threshold; median and IQR reported instead.",
+      "percentile_method": "linear_r7",
+      "requested_count": 3,
+      "stdev": 0.0,
+      "successful_count": 3,
+      "unit": "usec"
+    }
+  },
+  "verdict_summary": {
+    "aggregate_verdict_counts": {
+      "FAIL": 3
+    },
+    "aggregate_verdicts": [
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ],
+    "all_runs_clean": true,
+    "invariant_aggregate_verdict": "FAIL",
+    "invariant_check_verdicts": true,
+    "measured_runs": 3,
+    "verdict_invariant": true
+  }
+}

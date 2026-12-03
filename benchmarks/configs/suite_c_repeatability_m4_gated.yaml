@@ -1,0 +1,18 @@
+# M5 Suite C (Gated Resource Calibration): M4 Bounded Resource Repeatability Configuration
+suite: repeatability
+contracts:
+  - path: examples/contracts/m4_demo_strict.yaml
+    expected_overall_verdict: PASS
+    output: benchmarks/results/suite_c_m4_strict_repeatability.json
+    csv_output: benchmarks/summaries/suite_c_m4_strict_repeatability.csv
+  - path: examples/contracts/m4_demo_relaxed_negative.yaml
+    expected_overall_verdict: FAIL
+    output: benchmarks/results/suite_c_m4_relaxed_repeatability.json
+    csv_output: benchmarks/summaries/suite_c_m4_relaxed_repeatability.csv
+repetitions: 3
+warmups: 0
+max_failures: 1
+requires_allow_live: true
+requires_allow_resource_experiments: true
+docker_socket: auto-rootless ($XDG_RUNTIME_DIR/docker.sock)
+lab_root: $HOME/agentcontain-lab

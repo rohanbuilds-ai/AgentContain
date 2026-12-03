@@ -1,0 +1,38 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime / test scratch / local raw evidence archive
+*.tmp
+*.log
+/artifacts/
+/reports/
+.local_evidence/
+release/
+
+# Private internal milestone / host-specific setup & audit logs (preserved locally)
+PHASE_*_REPORT.md
+M*_REPORT.md
+M*_RELEASE_REPORT.md
+docs/development/M*_REVIEW.md
+docs/research/ENVIRONMENT_VERIFICATION.md
+docs/research/INDEPENDENT_AUDIT_RECONCILIATION.md
+docs/setup/ENVIRONMENT_READINESS.md
+docs/setup/INSTALLATION_GUIDE.md
+docs/setup/ROOTLESS_DOCKER.md

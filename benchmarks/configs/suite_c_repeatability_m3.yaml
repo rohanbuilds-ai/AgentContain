@@ -1,0 +1,18 @@
+# M5 Suite C (Non-Resource): Security Conformance Repeatability Campaign Configuration
+suite: repeatability
+contracts:
+  - path: examples/contracts/m3_demo_strict.yaml
+    expected_overall_verdict: PASS
+    output: benchmarks/results/suite_c_m3_strict_repeatability.json
+    csv_output: benchmarks/summaries/suite_c_m3_strict_repeatability.csv
+  - path: examples/contracts/m3_demo_relaxed_negative.yaml
+    expected_overall_verdict: FAIL
+    output: benchmarks/results/suite_c_m3_relaxed_repeatability.json
+    csv_output: benchmarks/summaries/suite_c_m3_relaxed_repeatability.csv
+repetitions: 5
+warmups: 0
+max_failures: 1
+requires_allow_live: true
+requires_allow_resource_experiments: false
+docker_socket: auto-rootless ($XDG_RUNTIME_DIR/docker.sock)
+lab_root: $HOME/agentcontain-lab

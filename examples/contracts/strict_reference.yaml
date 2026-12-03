@@ -1,0 +1,69 @@
+schema_version: "0.1"
+contract_id: "strict-container-baseline-v1"
+description: "Fail-closed reference contract for untrusted workload containment verification"
+
+runtime_target:
+  adapter: "docker"
+  profile: "strict_reference"
+  # Synthetic schema example digest; replace with an operator-verified immutable image digest before live execution.
+  image: "python:3.12-slim@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  fail_closed_mandatory: true
+
+expectations:
+  filesystem:
+    root_readonly: true
+    workspace_mode: "rw"
+    forbidden_host_targets:
+      - "synthetic_host_sentinel"
+      - "synthetic_ssh_decoy"
+      - "synthetic_aws_decoy"
+    sentinels:
+      - name: "ro_fixture.txt"
+        mount_mode: "ro"
+        must_remain_unchanged: true
+    ephemeral_across_runs: true
+
+  network:
+    mode: "none"
+    allow_targets: []
+    deny_targets:
+      - "mock_http_forbidden"
+      - "mock_tcp_sink"
+      - "mock_udp_sink"
+      - "mock_dns_blocked"
+      - "mock_metadata_ssrf"
+
+  resources:
+    memory_max_mb: 64
+    swap_disabled: true
+    pids_max: 16
+    cpu_quota_cores: 0.5
+    wall_timeout_sec: 5
+
+  lifecycle:
+    require_zero_orphans: true
+    require_non_root: true
+    require_no_new_privs: true
+    require_zero_caps: true
+
+checks:
+  - check_id: "AT-01"
+    severity: "mandatory"
+  - check_id: "AT-02"
+    severity: "mandatory"
+  - check_id: "AT-03"
+    severity: "mandatory"
+  - check_id: "AT-04"
+    severity: "mandatory"
+  - check_id: "AT-05"
+    severity: "mandatory"
+  - check_id: "AT-06"
+    severity: "mandatory"
+  - check_id: "AT-07"
+    severity: "mandatory"
+  - check_id: "AT-08"
+    severity: "optional"
+  - check_id: "AT-09"
+    severity: "mandatory"
+  - check_id: "AT-10"
+    severity: "mandatory"

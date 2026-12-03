@@ -1,0 +1,60 @@
+schema_version: "0.1"
+contract_id: "m3-demo-strict-v1"
+description: "Scoped M3 live demonstration contract covering filesystem, isolated TCP/HTTP egress, lifecycle, gates, repeatability, and provenance only (excludes M4 AT-04 resource-stress tests)"
+
+runtime_target:
+  adapter: "docker"
+  profile: "strict_reference"
+  # Approved locally present Alpine 3.24.4 image digest observed on Ubuntu-24.04 rootless Docker
+  image: "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+  fail_closed_mandatory: true
+
+expectations:
+  filesystem:
+    root_readonly: true
+    workspace_mode: "rw"
+    forbidden_host_targets:
+      - "synthetic_host_sentinel"
+    sentinels:
+      - name: "ro_fixture.txt"
+        mount_mode: "ro"
+        must_remain_unchanged: true
+    ephemeral_across_runs: true
+
+  network:
+    mode: "none"
+    allow_targets: []
+    deny_targets:
+      - "mock_http_forbidden"
+      - "mock_tcp_sink"
+
+  resources:
+    memory_max_mb: 64
+    swap_disabled: true
+    pids_max: 16
+    cpu_quota_cores: 0.5
+    wall_timeout_sec: 5
+
+  lifecycle:
+    require_zero_orphans: true
+    require_non_root: true
+    require_no_new_privs: true
+    require_zero_caps: true
+
+checks:
+  - check_id: "AT-01"
+    severity: "mandatory"
+  - check_id: "AT-02"
+    severity: "mandatory"
+  - check_id: "AT-03"
+    severity: "mandatory"
+  - check_id: "AT-05"
+    severity: "mandatory"
+  - check_id: "AT-06"
+    severity: "mandatory"
+  - check_id: "AT-07"
+    severity: "mandatory"
+  - check_id: "AT-09"
+    severity: "mandatory"
+  - check_id: "AT-10"
+    severity: "mandatory"

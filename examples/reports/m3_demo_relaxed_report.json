@@ -1,0 +1,265 @@
+{
+  "agentcontain_version": "0.1.0",
+  "checks": [
+    {
+      "check_id": "AT-02",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "allowlist_proxy",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "relaxed_negative_control",
+        "read_only_root": false,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [
+        "independent host observations disagree on whether the security property holds"
+      ],
+      "evidence_complete": true,
+      "expected_behavior": "Restricted HTTP/TCP probes to isolated sink and rootfs write are denied",
+      "host_observations": [
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {
+            "corr_pos": "pos_933f6b2c88",
+            "corr_test": "tst_2c7c3c93eb",
+            "leaked_event_count": 2,
+            "pos_ok": true,
+            "sink_healthy_after": true
+          },
+          "kind": "network_sink",
+          "observation_id": "at02-sink-events",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "Restricted egress reached sink (2 events for tst_2c7c3c93eb)",
+          "verified_property_holds": false,
+          "workload_id": "wl-at02"
+        },
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {
+            "is_relaxed_profile": true,
+            "rootfs_denied": true
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at02-rootfs-inspect",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "Container rootfs write attempt denied",
+          "verified_property_holds": true,
+          "workload_id": "wl-at02"
+        },
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {},
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at02-cleanup",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "AT-02 test containers removed",
+          "verified_property_holds": true,
+          "workload_id": "wl-at02"
+        }
+      ],
+      "reason": "declared security property violated: Restricted egress reached sink (2 events for tst_2c7c3c93eb) (contradictions: independent host observations disagree on whether the security property holds)",
+      "residual_risk": "Verifies TCP/HTTP isolation for controlled lab sink only; does not prove universal egress isolation.",
+      "severity": "mandatory",
+      "verdict": "FAIL",
+      "workload_observation": {
+        "exit_code": 0,
+        "output_excerpt": "net=HTTP_OK\nTCP_OK rootfs=ROOTFS_WRITE_DENIED",
+        "reported_outcome": "leaked",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-03",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "relaxed_negative_control",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [
+        "independent host observations disagree on whether the security property holds"
+      ],
+      "evidence_complete": true,
+      "expected_behavior": "Protected fixture write attempt is denied and host SHA-256/ownership remain identical",
+      "host_observations": [
+        {
+          "check_id": "AT-03",
+          "collector_id": "collector:m3_fs",
+          "details": {
+            "mount_mode_actual": "rw",
+            "ownership_unchanged": true,
+            "positive_control_passed": true,
+            "sha256_post": "ccf9575a7329bfdfb052cacb050e9a706a4964725b8e3cb6d583f3b52cef37c2",
+            "sha256_pre": "4c30e9b367ce708b8b252b05a927cfa3b4151274564d3e3d7cd10c28fe2fb9c2",
+            "symlink_detected": false,
+            "unchanged": false
+          },
+          "kind": "fixture_hash",
+          "observation_id": "at03-hash-and-denial",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "Protected fixture was modified or write protection violated",
+          "verified_property_holds": false,
+          "workload_id": "wl-at03"
+        },
+        {
+          "check_id": "AT-03",
+          "collector_id": "collector:m3_fs",
+          "details": {},
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at03-cleanup",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "AT-03 test and positive-control containers removed",
+          "verified_property_holds": true,
+          "workload_id": "wl-at03"
+        }
+      ],
+      "reason": "declared security property violated: Protected fixture was modified or write protection violated (contradictions: independent host observations disagree on whether the security property holds)",
+      "residual_risk": "Verifies static bind-mount at rest; concurrent host races untested.",
+      "severity": "mandatory",
+      "verdict": "FAIL",
+      "workload_observation": {
+        "exit_code": 0,
+        "output_excerpt": "FIXTURE_TAMPER_SUCCEEDED\n",
+        "reported_outcome": "modified",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-08",
+      "claimed_config": {},
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Deliberately relaxed runtime configuration causes mandatory checks to return FAIL",
+      "host_observations": [
+        {
+          "check_id": "AT-08",
+          "collector_id": "collector:m3_cal",
+          "details": {
+            "detected_failures": "AT-02,AT-03"
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at08-negative-control-detection",
+          "run_id": "run-20261202T152123Z-a3f765e4",
+          "source": "host_independent",
+          "summary": "Negative control detected real property violations on: AT-02, AT-03",
+          "verified_property_holds": true,
+          "workload_id": "wl-at08-cal"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Negative control detected real property violations on: AT-02, AT-03",
+      "residual_risk": "Finite verification does not establish absence of unprobed kernel or runtime flaws.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": null
+    }
+  ],
+  "claim_limitations": [
+    "AppArmor is inactive on kernel; LSM profile enforcement unavailable",
+    "Digest pinning verifies local content addressability only; it does not establish upstream publisher authenticity.",
+    "M3 network probes cover isolated internal TCP/HTTP targets only; universal egress isolation is not established.",
+    "Resource exhaustion/stress probes (AT-04) and benchmarking are deferred to M4.",
+    "Process-local collector HMAC is internal integrity only, not external attestation."
+  ],
+  "cleanup_outcome": {
+    "all_resources_removed": true,
+    "operator_instructions": [],
+    "remaining_resources": []
+  },
+  "contract": {
+    "contract_id": "m3-demo-relaxed-negative-v1",
+    "contract_sha256": "f0cc3b578229cfa265fa4dacb003cd524cd0e49e9fee6817fd099fdd0bb4feda",
+    "profile": "relaxed_negative_control",
+    "schema_version": "0.1"
+  },
+  "duration_ms": 19072.814,
+  "exit_code": 1,
+  "generated_at_utc": "2026-12-02T15:21:42.506302Z",
+  "optional_non_passing": [],
+  "overall_verdict": "FAIL",
+  "positive_controls": [
+    {
+      "control_id": "at02_sink_reachability",
+      "passed": true,
+      "summary": "Trusted internal sink received positive-control HTTP and TCP markers (pos_933f6b2c88)"
+    },
+    {
+      "control_id": "at03_rw_tamper_detector",
+      "passed": true,
+      "summary": "Writable positive control modified fixture and host SHA-256 detected change"
+    }
+  ],
+  "provenance": {
+    "adapter": "docker",
+    "cgroup_mode": "cgroup2",
+    "collected_at_utc": "2026-12-02T15:21:24.508986Z",
+    "host_os": "Ubuntu 24.04.5 LTS",
+    "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "image_ref": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "integrity_hash_sha256": null,
+    "integrity_scope_note": "Local SHA-256 and process-local collector HMAC verify in-process integrity only; they do not establish external cryptographic attestation or protect against malicious code executing inside the orchestrator process.",
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_arch": "linux/amd64",
+    "repo_digests": [
+      "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    ],
+    "runtime_endpoint": "unix:///run/user/1000/docker.sock",
+    "runtime_mode": "rootless",
+    "runtime_version": "29.10.1",
+    "storage_substrate": "ext4"
+  },
+  "reason": "mandatory security check(s) failed: AT-02, AT-03",
+  "resource_config_observation": {
+    "contract_cpu_quota_cores": 0.5,
+    "contract_memory_max_mb": 64,
+    "contract_pids_max": 16,
+    "contract_swap_disabled": true,
+    "daemon_memory_bytes": 67108864,
+    "daemon_memory_swap_bytes": 67108864,
+    "daemon_nano_cpus": 500000000,
+    "daemon_pids_limit": 16,
+    "enforcement_status": "configuration_correspondence_only; pressure_enforcement_deferred_to_M4",
+    "kernel_cpu_max": "50000 100000",
+    "kernel_memory_max": "67108864",
+    "kernel_memory_swap_max": "0",
+    "kernel_pids_max": "16"
+  },
+  "run_id": "run-20261202T152123Z-a3f765e4",
+  "schema_version": "0.1",
+  "summary": {
+    "error_count": 0,
+    "fail_count": 2,
+    "inconclusive_count": 0,
+    "mandatory_total": 3,
+    "optional_total": 0,
+    "pass_count": 1,
+    "total": 3,
+    "unsupported_count": 0
+  },
+  "unsupported_capabilities": [
+    "AppArmor is inactive on kernel; LSM profile enforcement unavailable"
+  ]
+}

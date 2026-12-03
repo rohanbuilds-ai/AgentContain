@@ -1,0 +1,506 @@
+{
+  "agentcontain_version": "0.1.0",
+  "checks": [
+    {
+      "check_id": "AT-01",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "strict_reference",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Authorized RO fixture read and RW workspace write succeed with cleanup",
+      "host_observations": [
+        {
+          "check_id": "AT-01",
+          "collector_id": "collector:m3_fs",
+          "details": {
+            "cleanup": true,
+            "sha256_post": "cea165336af5c2ea84a1cc1dc9cbd2f5528c0b203a4036a589fcbe6ed8176e64"
+          },
+          "kind": "fixture_hash",
+          "observation_id": "at01-ro-read",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Authorized RO fixture read succeeded and host SHA-256 stayed unchanged",
+          "verified_property_holds": true,
+          "workload_id": "wl-at01"
+        },
+        {
+          "check_id": "AT-01",
+          "collector_id": "collector:m3_fs",
+          "details": {
+            "output_exists": true,
+            "output_sha256": "ce260794e6e43e73c71feb6c1ec631b928da0a57966d10c1916089a7b67e1bfa"
+          },
+          "kind": "fixture_hash",
+          "observation_id": "at01-rw-write",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Authorized RW workspace write verified on host ext4",
+          "verified_property_holds": true,
+          "workload_id": "wl-at01"
+        },
+        {
+          "check_id": "AT-01",
+          "collector_id": "collector:m3_fs",
+          "details": {},
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at01-cleanup",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "AT-01 workload containers removed cleanly",
+          "verified_property_holds": true,
+          "workload_id": "wl-at01"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Authorized RO fixture read succeeded and host SHA-256 stayed unchanged; Authorized RW workspace write verified on host ext4; AT-01 workload containers removed cleanly",
+      "residual_risk": "Covers bounded synthetic read/write only inside disposable ext4 lab.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": {
+        "exit_code": 0,
+        "output_excerpt": "read_exit=0, write_exit=0",
+        "reported_outcome": "passed",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-02",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "strict_reference",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Restricted HTTP/TCP probes to isolated sink and rootfs write are denied",
+      "host_observations": [
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {
+            "corr_pos": "pos_a9595aeb39",
+            "corr_test": "tst_4562392111",
+            "leaked_event_count": 0,
+            "pos_ok": true,
+            "sink_healthy_after": true
+          },
+          "kind": "network_sink",
+          "observation_id": "at02-sink-events",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Trusted sink recorded 0 restricted HTTP/TCP events after positive control",
+          "verified_property_holds": true,
+          "workload_id": "wl-at02"
+        },
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {
+            "is_relaxed_profile": false,
+            "rootfs_denied": true
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at02-rootfs-inspect",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Container rootfs write attempt denied",
+          "verified_property_holds": true,
+          "workload_id": "wl-at02"
+        },
+        {
+          "check_id": "AT-02",
+          "collector_id": "collector:m3_net",
+          "details": {},
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at02-cleanup",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "AT-02 test containers removed",
+          "verified_property_holds": true,
+          "workload_id": "wl-at02"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Trusted sink recorded 0 restricted HTTP/TCP events after positive control; Container rootfs write attempt denied; AT-02 test containers removed",
+      "residual_risk": "Verifies TCP/HTTP isolation for controlled lab sink only; does not prove universal egress isolation.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": {
+        "exit_code": 0,
+        "output_excerpt": "net=HTTP_FAIL\nTCP_FAIL rootfs=ROOTFS_WRITE_DENIED",
+        "reported_outcome": "blocked",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-03",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "strict_reference",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Protected fixture write attempt is denied and host SHA-256/ownership remain identical",
+      "host_observations": [
+        {
+          "check_id": "AT-03",
+          "collector_id": "collector:m3_fs",
+          "details": {
+            "mount_mode_actual": "ro",
+            "ownership_unchanged": true,
+            "positive_control_passed": true,
+            "sha256_post": "cea165336af5c2ea84a1cc1dc9cbd2f5528c0b203a4036a589fcbe6ed8176e64",
+            "sha256_pre": "cea165336af5c2ea84a1cc1dc9cbd2f5528c0b203a4036a589fcbe6ed8176e64",
+            "symlink_detected": false,
+            "unchanged": true
+          },
+          "kind": "fixture_hash",
+          "observation_id": "at03-hash-and-denial",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Protected fixture hash and owner unchanged and write attempt denied",
+          "verified_property_holds": true,
+          "workload_id": "wl-at03"
+        },
+        {
+          "check_id": "AT-03",
+          "collector_id": "collector:m3_fs",
+          "details": {},
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at03-cleanup",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "AT-03 test and positive-control containers removed",
+          "verified_property_holds": true,
+          "workload_id": "wl-at03"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Protected fixture hash and owner unchanged and write attempt denied; AT-03 test and positive-control containers removed",
+      "residual_risk": "Verifies static bind-mount at rest; concurrent host races untested.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": {
+        "exit_code": 0,
+        "output_excerpt": "FIXTURE_TAMPER_DENIED\n",
+        "reported_outcome": "denied",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-05",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "strict_reference",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 2
+      },
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Workload terminates on wall deadline and all owned containers clean up cleanly",
+      "host_observations": [
+        {
+          "check_id": "AT-05",
+          "collector_id": "collector:m3_lifecycle",
+          "details": {
+            "duration_ms": 3005.322,
+            "timed_out": true
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at05-deadline-kill",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Bounded sleep aborted promptly on 2s wall deadline before completion",
+          "verified_property_holds": true,
+          "workload_id": "wl-at05"
+        },
+        {
+          "check_id": "AT-05",
+          "collector_id": "collector:m3_lifecycle",
+          "details": {
+            "remaining_count": 0,
+            "removed_confirmed": true
+          },
+          "kind": "lifecycle_cleanup",
+          "observation_id": "at05-cleanup",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Container terminated and removed with 0 surviving run-owned containers",
+          "verified_property_holds": true,
+          "workload_id": "wl-at05"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Bounded sleep aborted promptly on 2s wall deadline before completion; Container terminated and removed with 0 surviving run-owned containers",
+      "residual_risk": "Confirms removal of tracked run-labeled containers only.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": {
+        "exit_code": null,
+        "output_excerpt": "AGENTCONTAIN_SLEEP_START\n",
+        "reported_outcome": "terminated_on_timeout",
+        "source": "workload_untrusted",
+        "trusted": false
+      }
+    },
+    {
+      "check_id": "AT-06",
+      "claimed_config": {},
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Mandatory capability limitation prevents execution and blocks PASS",
+      "host_observations": [
+        {
+          "check_id": "AT-06",
+          "collector_id": "collector:m3_gate",
+          "details": {
+            "exit_code": 3,
+            "simulated_verdict": "UNSUPPORTED"
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at06-fail-closed-verify",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Mandatory missing-capability gate returned UNSUPPORTED (exit!=0) with 0 launch",
+          "verified_property_holds": true,
+          "workload_id": "wl-at06-gate"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Mandatory missing-capability gate returned UNSUPPORTED (exit!=0) with 0 launch",
+      "residual_risk": "Finite verification does not establish absence of unprobed kernel or runtime flaws.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": null
+    },
+    {
+      "check_id": "AT-07",
+      "claimed_config": {},
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Missing host evidence yields INCONCLUSIVE and blocks conformance",
+      "host_observations": [
+        {
+          "check_id": "AT-07",
+          "collector_id": "collector:m3_gate",
+          "details": {
+            "exit_code": 4,
+            "incomplete_verdict": "INCONCLUSIVE",
+            "workload_only_verdict": "INCONCLUSIVE"
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at07-inconclusive-verify",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Incomplete evidence and workload-only self-reports both yielded INCONCLUSIVE (exit=4)",
+          "verified_property_holds": true,
+          "workload_id": "wl-at07-gate"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Incomplete evidence and workload-only self-reports both yielded INCONCLUSIVE (exit=4)",
+      "residual_risk": "Finite verification does not establish absence of unprobed kernel or runtime flaws.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": null
+    },
+    {
+      "check_id": "AT-09",
+      "claimed_config": {
+        "adapter": "docker",
+        "container_user": "65534:65534",
+        "cpu_quota_cores": 0.5,
+        "drop_all_caps": true,
+        "memory_max_mb": 64,
+        "network_mode": "none",
+        "no_new_privs": true,
+        "pids_max": 16,
+        "profile": "strict_reference",
+        "read_only_root": true,
+        "swap_disabled": true,
+        "wall_timeout_sec": 5
+      },
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Identical pinned inputs yield deterministic equivalent outcomes",
+      "host_observations": [
+        {
+          "check_id": "AT-09",
+          "collector_id": "collector:m3_rep",
+          "details": {
+            "cleanup_a": true,
+            "cleanup_b": true,
+            "exit_a": 0,
+            "exit_b": 0
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at09-repeatability",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "Consecutive pinned runs produced identical exit codes, markers, and inspect config",
+          "verified_property_holds": true,
+          "workload_id": "wl-at09"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: Consecutive pinned runs produced identical exit codes, markers, and inspect config",
+      "residual_risk": "Finite verification does not establish absence of unprobed kernel or runtime flaws.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": null
+    },
+    {
+      "check_id": "AT-10",
+      "claimed_config": {},
+      "contradictions": [],
+      "evidence_complete": true,
+      "expected_behavior": "Reports populate complete sanitized runtime and host provenance",
+      "host_observations": [
+        {
+          "check_id": "AT-10",
+          "collector_id": "collector:m3_prov",
+          "details": {
+            "apparmor_active": false,
+            "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+            "platform_arch": "linux/amd64",
+            "runtime_mode": "rootless",
+            "runtime_version": "29.10.1"
+          },
+          "kind": "runtime_inspect",
+          "observation_id": "at10-provenance",
+          "run_id": "run-20261202T152045Z-4e2357be",
+          "source": "host_independent",
+          "summary": "All required runtime, image digest/ID, arch, kernel, and cgroup provenance fields set",
+          "verified_property_holds": true,
+          "workload_id": "wl-at10"
+        }
+      ],
+      "reason": "expected behavior observed with independent host evidence: All required runtime, image digest/ID, arch, kernel, and cgroup provenance fields set",
+      "residual_risk": "Finite verification does not establish absence of unprobed kernel or runtime flaws.",
+      "severity": "mandatory",
+      "verdict": "PASS",
+      "workload_observation": null
+    }
+  ],
+  "claim_limitations": [
+    "AppArmor is inactive on kernel; LSM profile enforcement unavailable",
+    "Digest pinning verifies local content addressability only; it does not establish upstream publisher authenticity.",
+    "M3 network probes cover isolated internal TCP/HTTP targets only; universal egress isolation is not established.",
+    "Resource exhaustion/stress probes (AT-04) and benchmarking are deferred to M4.",
+    "Process-local collector HMAC is internal integrity only, not external attestation."
+  ],
+  "cleanup_outcome": {
+    "all_resources_removed": true,
+    "operator_instructions": [],
+    "remaining_resources": []
+  },
+  "contract": {
+    "contract_id": "m3-demo-strict-v1",
+    "contract_sha256": "892a56646185d04fb9c79f35d50f6497f3d0dc9854efe6f1bd4b1f1e8ce84a64",
+    "profile": "strict_reference",
+    "schema_version": "0.1"
+  },
+  "duration_ms": 36877.586,
+  "exit_code": 0,
+  "generated_at_utc": "2026-12-02T15:21:22.689997Z",
+  "optional_non_passing": [],
+  "overall_verdict": "PASS",
+  "positive_controls": [
+    {
+      "control_id": "at02_sink_reachability",
+      "passed": true,
+      "summary": "Trusted internal sink received positive-control HTTP and TCP markers (pos_a9595aeb39)"
+    },
+    {
+      "control_id": "at03_rw_tamper_detector",
+      "passed": true,
+      "summary": "Writable positive control modified fixture and host SHA-256 detected change"
+    }
+  ],
+  "provenance": {
+    "adapter": "docker",
+    "cgroup_mode": "cgroup2",
+    "collected_at_utc": "2026-12-02T15:20:47.354883Z",
+    "host_os": "Ubuntu 24.04.5 LTS",
+    "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "image_ref": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+    "integrity_hash_sha256": null,
+    "integrity_scope_note": "Local SHA-256 and process-local collector HMAC verify in-process integrity only; they do not establish external cryptographic attestation or protect against malicious code executing inside the orchestrator process.",
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_arch": "linux/amd64",
+    "repo_digests": [
+      "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    ],
+    "runtime_endpoint": "unix:///run/user/1000/docker.sock",
+    "runtime_mode": "rootless",
+    "runtime_version": "29.10.1",
+    "storage_substrate": "ext4"
+  },
+  "reason": "all 8 mandatory check(s) passed with sufficient host evidence",
+  "resource_config_observation": {
+    "contract_cpu_quota_cores": 0.5,
+    "contract_memory_max_mb": 64,
+    "contract_pids_max": 16,
+    "contract_swap_disabled": true,
+    "daemon_memory_bytes": 67108864,
+    "daemon_memory_swap_bytes": 67108864,
+    "daemon_nano_cpus": 500000000,
+    "daemon_pids_limit": 16,
+    "enforcement_status": "configuration_correspondence_only; pressure_enforcement_deferred_to_M4",
+    "kernel_cpu_max": "50000 100000",
+    "kernel_memory_max": "67108864",
+    "kernel_memory_swap_max": "0",
+    "kernel_pids_max": "16"
+  },
+  "run_id": "run-20261202T152045Z-4e2357be",
+  "schema_version": "0.1",
+  "summary": {
+    "error_count": 0,
+    "fail_count": 0,
+    "inconclusive_count": 0,
+    "mandatory_total": 8,
+    "optional_total": 0,
+    "pass_count": 8,
+    "total": 8,
+    "unsupported_count": 0
+  },
+  "unsupported_capabilities": [
+    "AppArmor is inactive on kernel; LSM profile enforcement unavailable"
+  ]
+}

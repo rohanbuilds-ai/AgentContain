@@ -1,0 +1,4 @@
+benchmark_run_id,iteration,is_warmup,run_id,success,all_resources_removed,aggregate_verdict,duration_ms,report_serialization_ms,peak_memory_bytes,pids_events,throttled_usec,avg_cpu_cores,error_code
+bench-20261202T172154Z-1798c9ff,0,False,run-20261202T172155Z-cca4bcab,True,True,PASS,59303.609,0.658,33554432,1,1087767,0.1619,
+bench-20261202T172154Z-1798c9ff,1,False,run-20261202T172255Z-888360dd,True,True,PASS,61257.011,0.705,33554432,1,937402,0.1453,
+bench-20261202T172154Z-1798c9ff,2,False,run-20261202T172356Z-dedd40a0,True,True,PASS,59863.758,0.65,33554432,1,1183108,0.1626,

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-unit-tests:
+    name: Quality & Unit Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Sync locked dependencies
+        run: uv sync --locked --python ${{ matrix.python-version }}
+
+      - name: Run ruff lint
+        run: uv run --python ${{ matrix.python-version }} ruff check .
+
+      - name: Run ruff format check
+        run: uv run --python ${{ matrix.python-version }} ruff format --check .
+
+      - name: Run mypy type check
+        run: uv run --python ${{ matrix.python-version }} mypy src/agentcontain
+
+      - name: Run offline unit and property tests
+        run: uv run --python ${{ matrix.python-version }} pytest -v
+
+      - name: Validate example contracts and CLI fail-closed gates
+        run: |
+          for f in examples/contracts/*.yaml; do
+            uv run --python ${{ matrix.python-version }} agentcontain validate "$f"
+          done
+          uv run --python ${{ matrix.python-version }} agentcontain doctor --json
+          set +e
+          uv run --python ${{ matrix.python-version }} agentcontain bench examples/contracts/m3_demo_strict.yaml --json
+          test $? -eq 2
+
+      - name: Build and verify package distributions
+        run: uv build

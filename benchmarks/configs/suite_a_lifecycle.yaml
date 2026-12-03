@@ -1,0 +1,15 @@
+# M5 Suite A: Lifecycle Phase Breakdown Campaign Configuration
+suite: lifecycle
+contract_path: examples/contracts/m3_demo_strict.yaml
+repetitions: 20
+warmups: 2
+max_failures: 2
+requires_allow_live: true
+requires_allow_resource_experiments: false
+docker_socket: auto-rootless ($XDG_RUNTIME_DIR/docker.sock)
+lab_root: $HOME/agentcontain-lab
+cli_invocation: >
+  agentcontain bench examples/contracts/m3_demo_strict.yaml
+  --suite lifecycle --warmups 2 --repetitions 20 --allow-live
+  --output benchmarks/results/suite_a_lifecycle.json
+  --csv-output benchmarks/summaries/suite_a_lifecycle.csv --force

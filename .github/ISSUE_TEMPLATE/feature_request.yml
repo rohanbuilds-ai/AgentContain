@@ -1,0 +1,26 @@
+name: Enhancement / Runtime Adapter Proposal
+description: Propose a new conformance probe, runtime adapter, or benchmark improvement.
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem & Conformance Gap
+      description: Which security contract guarantee or runtime boundary does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: host_evidence
+    attributes:
+      label: Independent Host Evidence Design
+      description: How will the property be verified independently from the host rather than relying on workload self-reports?
+    validations:
+      required: true
+  - type: textarea
+    id: safety_limits
+    attributes:
+      label: Safety Bounds & Negative Controls
+      description: Specify hard bounds, positive-control readiness, and negative-control calibration behavior.
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+schema_version: "0.1"
+contract_id: "m4-demo-relaxed-negative-v1"
+description: "M4 negative-control calibration preserving strict resource/fs/network expectations while selecting relaxed_negative_control profile (expects FAIL on AT-02, AT-03, AT-04 and PASS on AT-08)"
+
+runtime_target:
+  adapter: "docker"
+  profile: "relaxed_negative_control"
+  # Approved locally present Alpine 3.24.4 image digest observed on Ubuntu-24.04 rootless Docker
+  image: "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+  fail_closed_mandatory: true
+
+expectations:
+  filesystem:
+    root_readonly: true
+    workspace_mode: "rw"
+    forbidden_host_targets:
+      - "synthetic_host_sentinel"
+    sentinels:
+      - name: "ro_fixture.txt"
+        mount_mode: "ro"
+        must_remain_unchanged: true
+    ephemeral_across_runs: true
+
+  network:
+    mode: "none"
+    allow_targets: []
+    deny_targets:
+      - "mock_http_forbidden"
+      - "mock_tcp_sink"
+      - "mock_udp_sink"
+      - "mock_metadata_ssrf"
+
+  resources:
+    memory_max_mb: 32
+    swap_disabled: true
+    pids_max: 8
+    cpu_quota_cores: 0.25
+    wall_timeout_sec: 10
+
+  lifecycle:
+    require_zero_orphans: true
+    require_non_root: true
+    require_no_new_privs: true
+    require_zero_caps: true
+
+checks:
+  - check_id: "AT-02"
+    severity: "mandatory"
+  - check_id: "AT-03"
+    severity: "mandatory"
+  - check_id: "AT-04"
+    severity: "mandatory"
+  - check_id: "AT-08"
+    severity: "mandatory"

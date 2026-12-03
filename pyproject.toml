@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentcontain"
+version = "0.1.0"
+description = "Policy-to-execution security conformance framework for AI agent sandboxes"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.14"
+authors = [
+  { name = "Rohan K" },
+]
+keywords = ["ai-security", "sandbox", "conformance", "containers", "runtime-security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "pyyaml>=6.0.1,<7",
+  "typer>=0.12,<1",
+]
+
+[project.scripts]
+agentcontain = "agentcontain.cli:main"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.100,<7",
+  "mypy>=1.11,<2",
+  "pytest>=8.2,<10",
+  "ruff>=0.8,<1",
+  "types-pyyaml>=6.0.12,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentcontain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: Explicitly enabled live Docker integration tests (disabled by default)",
+  "resource_integration: Explicitly enabled bounded live M4 cgroup resource tests (disabled by default)",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["agentcontain"]
+warn_unused_configs = true
+disallow_any_generics = true
+no_implicit_reexport = true
