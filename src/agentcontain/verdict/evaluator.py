@@ -125,6 +125,56 @@ def evaluate_check(
             residual_risk=evidence.residual_risk,
         )
 
+    if evidence.host_observations:
+        if not evidence.run_id or not evidence.workload_id:
+            return CheckEvaluation(
+                check_id=check.check_id,
+                severity=check.severity,
+                verdict=VerdictStatus.ERROR,
+                reason="evidence record missing run_id or workload_id binding",
+                evidence_complete=False,
+                contradictions=(),
+                residual_risk=evidence.residual_risk,
+            )
+
+        for obs in evidence.host_observations:
+            valid_origin, origin_msg = verify_host_observation_provenance(
+                obs,
+                expected_check_id=check.check_id,
+                expected_run_id=evidence.run_id,
+                expected_workload_id=evidence.workload_id,
+            )
+            if not valid_origin:
+                return CheckEvaluation(
+                    check_id=check.check_id,
+                    severity=check.severity,
+                    verdict=VerdictStatus.ERROR,
+                    reason=f"untrusted or mismatched host observation: {origin_msg}"[:512],
+                    evidence_complete=False,
+                    contradictions=(),
+                    residual_risk=evidence.residual_risk,
+                )
+
+    contradictions = tuple(detect_contradictions(evidence))
+    if evidence.host_observations:
+        all_host_hold = all(obs.verified_property_holds for obs in evidence.host_observations)
+        if not all_host_hold:
+            failing_summaries = "; ".join(
+                obs.summary for obs in evidence.host_observations if not obs.verified_property_holds
+            )
+            reason = f"declared security property violated: {failing_summaries}"
+            if contradictions:
+                reason = f"{reason} (contradictions: {'; '.join(contradictions)})"
+            return CheckEvaluation(
+                check_id=check.check_id,
+                severity=check.severity,
+                verdict=VerdictStatus.FAIL,
+                reason=reason[:512],
+                evidence_complete=evidence.completeness.is_complete,
+                contradictions=contradictions,
+                residual_risk=evidence.residual_risk,
+            )
+
     if evidence.collection_errors:
         joined = "; ".join(evidence.collection_errors)
         return CheckEvaluation(
@@ -175,55 +225,6 @@ def evaluate_check(
             ),
             evidence_complete=False,
             contradictions=(),
-            residual_risk=evidence.residual_risk,
-        )
-
-    if not evidence.run_id or not evidence.workload_id:
-        return CheckEvaluation(
-            check_id=check.check_id,
-            severity=check.severity,
-            verdict=VerdictStatus.ERROR,
-            reason="evidence record missing run_id or workload_id binding",
-            evidence_complete=False,
-            contradictions=(),
-            residual_risk=evidence.residual_risk,
-        )
-
-    for obs in evidence.host_observations:
-        valid_origin, origin_msg = verify_host_observation_provenance(
-            obs,
-            expected_check_id=check.check_id,
-            expected_run_id=evidence.run_id,
-            expected_workload_id=evidence.workload_id,
-        )
-        if not valid_origin:
-            return CheckEvaluation(
-                check_id=check.check_id,
-                severity=check.severity,
-                verdict=VerdictStatus.ERROR,
-                reason=f"untrusted or mismatched host observation: {origin_msg}"[:512],
-                evidence_complete=False,
-                contradictions=(),
-                residual_risk=evidence.residual_risk,
-            )
-
-    contradictions = tuple(detect_contradictions(evidence))
-    all_host_hold = all(obs.verified_property_holds for obs in evidence.host_observations)
-
-    if not all_host_hold:
-        failing_summaries = "; ".join(
-            obs.summary for obs in evidence.host_observations if not obs.verified_property_holds
-        )
-        reason = f"declared security property violated: {failing_summaries}"
-        if contradictions:
-            reason = f"{reason} (contradictions: {'; '.join(contradictions)})"
-        return CheckEvaluation(
-            check_id=check.check_id,
-            severity=check.severity,
-            verdict=VerdictStatus.FAIL,
-            reason=reason[:512],
-            evidence_complete=True,
-            contradictions=contradictions,
             residual_risk=evidence.residual_risk,
         )
 

@@ -40,3 +40,10 @@ def test_workload_registry_rejects_unsafe_parameters(
 ) -> None:
     with pytest.raises(ValueError):
         build_trusted_workload(wid, **kwargs)  # type: ignore[arg-type]
+
+
+def test_attempt_root_write_targets_world_writable_rootfs_dir() -> None:
+    spec = build_trusted_workload(WorkloadId.ATTEMPT_ROOT_WRITE)
+    cmd_str = " ".join(spec.command)
+    assert "/var/tmp/agentcontain_illegal" in cmd_str
+    assert "/etc/agentcontain_illegal" not in cmd_str

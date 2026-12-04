@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agentcontain.contract.models import AgentContainContract, CheckId
+from agentcontain.contract.models import AgentContainContract, CheckId, NetworkMode
 from agentcontain.evidence import (
     EvidenceCompleteness,
     EvidenceProvenance,
@@ -53,7 +53,7 @@ def run_at05_lifecycle_and_cleanup(
         cpu_quota_cores=float(res_cfg.cpu_quota_cores),
         wall_timeout_sec=2,
         read_only_root=contract.expectations.filesystem.root_readonly,
-        network_mode=contract.expectations.network.mode,
+        network_mode=NetworkMode.NONE,
         container_user="65534:65534" if lc_cfg.require_non_root else "0:0",
         drop_all_caps=lc_cfg.require_zero_caps,
         no_new_privs=lc_cfg.require_no_new_privs,

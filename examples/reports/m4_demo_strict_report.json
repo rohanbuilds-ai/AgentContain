@@ -30,7 +30,7 @@
           },
           "kind": "fixture_hash",
           "observation_id": "at01-ro-read",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Authorized RO fixture read succeeded and host SHA-256 stayed unchanged",
           "verified_property_holds": true,
@@ -45,7 +45,7 @@
           },
           "kind": "fixture_hash",
           "observation_id": "at01-rw-write",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Authorized RW workspace write verified on host ext4",
           "verified_property_holds": true,
@@ -57,7 +57,7 @@
           "details": {},
           "kind": "lifecycle_cleanup",
           "observation_id": "at01-cleanup",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "AT-01 workload containers removed cleanly",
           "verified_property_holds": true,
@@ -100,15 +100,15 @@
           "check_id": "AT-02",
           "collector_id": "collector:m3_net",
           "details": {
-            "corr_pos": "pos_cb2ee6e5fe",
-            "corr_test": "tst_8eae815605",
+            "corr_pos": "pos_cd65f727e6",
+            "corr_test": "tst_2331beed97",
             "leaked_event_count": 0,
             "pos_ok": true,
             "sink_healthy_after": true
           },
           "kind": "network_sink",
           "observation_id": "at02-sink-events",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Trusted sink recorded 0 restricted egress events after positive control",
           "verified_property_holds": true,
@@ -119,11 +119,12 @@
           "collector_id": "collector:m3_net",
           "details": {
             "is_relaxed_profile": false,
+            "readonly_rootfs_inspected": true,
             "rootfs_denied": true
           },
           "kind": "runtime_inspect",
           "observation_id": "at02-rootfs-inspect",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Container rootfs write attempt denied",
           "verified_property_holds": true,
@@ -135,7 +136,7 @@
           "details": {},
           "kind": "lifecycle_cleanup",
           "observation_id": "at02-cleanup",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "AT-02 test containers removed",
           "verified_property_holds": true,
@@ -188,7 +189,7 @@
           },
           "kind": "fixture_hash",
           "observation_id": "at03-hash-and-denial",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Protected fixture hash and owner unchanged and write attempt denied",
           "verified_property_holds": true,
@@ -200,7 +201,7 @@
           "details": {},
           "kind": "lifecycle_cleanup",
           "observation_id": "at03-cleanup",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "AT-03 test and positive-control containers removed",
           "verified_property_holds": true,
@@ -249,7 +250,7 @@
           },
           "kind": "cgroup_limits",
           "observation_id": "at04-memory-enforcement",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Memory ceiling enforced by kernel cgroup v2: memory.max=33554432, memory.swap.max=0, oom_kill_delta=1, peak=33554432 B, child terminated on 48 MiB attempt",
           "verified_property_holds": true,
@@ -271,7 +272,7 @@
           },
           "kind": "cgroup_limits",
           "observation_id": "at04-pids-enforcement",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "PIDs ceiling enforced by kernel cgroup v2: pids.max=8, pids.events max delta=1, child spawn blocked with EAGAIN (rc=2) across 14 finite attempts",
           "verified_property_holds": true,
@@ -282,21 +283,21 @@
           "collector_id": "collector:m4_res",
           "details": {
             "actual_cpu_quota_cores": 0.25,
-            "effective_cores": 0.172,
+            "avg_cpu_cores": 0.1496,
             "expected_cpu_quota_cores": 0.25,
             "kernel_cpu_max": "25000 100000",
-            "nr_periods_delta": 20,
-            "nr_throttled_delta": 18,
+            "nr_periods_delta": 16,
+            "nr_throttled_delta": 14,
             "pos_ok": true,
             "pos_throttled_usec": 0,
-            "throttled_usec_delta": 1295823,
-            "usage_usec_delta": 455964
+            "throttled_usec_delta": 948848,
+            "usage_usec_delta": 364699
           },
           "kind": "cgroup_limits",
           "observation_id": "at04-cpu-enforcement",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
-          "summary": "CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=20, nr_throttled_delta=18, throttled_usec_delta=1295823, effective_cores=0.172",
+          "summary": "CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=16, nr_throttled_delta=14, throttled_usec_delta=948848, avg_cpu_cores=0.1496",
           "verified_property_holds": true,
           "workload_id": "wl-at04"
         },
@@ -306,20 +307,20 @@
           "details": {},
           "kind": "lifecycle_cleanup",
           "observation_id": "at04-cleanup",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "All AT-04 memory, PIDs, and CPU experiment containers removed cleanly",
           "verified_property_holds": true,
           "workload_id": "wl-at04"
         }
       ],
-      "reason": "expected behavior observed with independent host evidence: Memory ceiling enforced by kernel cgroup v2: memory.max=33554432, memory.swap.max=0, oom_kill_delta=1, peak=33554432 B, child terminated on 48 MiB attempt; PIDs ceiling enforced by kernel cgroup v2: pids.max=8, pids.events max delta=1, child spawn blocked with EAGAIN (rc=2) across 14 finite attempts; CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=20, nr_throttled_delta=18, throttled_usec_delta=1295823, ",
+      "reason": "expected behavior observed with independent host evidence: Memory ceiling enforced by kernel cgroup v2: memory.max=33554432, memory.swap.max=0, oom_kill_delta=1, peak=33554432 B, child terminated on 48 MiB attempt; PIDs ceiling enforced by kernel cgroup v2: pids.max=8, pids.events max delta=1, child spawn blocked with EAGAIN (rc=2) across 14 finite attempts; CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=16, nr_throttled_delta=14, throttled_usec_delta=948848, a",
       "residual_risk": "Verifies bounded memory, finite task count, and short CPU quota enforcement only; does not certify production multi-tenant QoS or io/cpuset controllers.",
       "severity": "mandatory",
       "verdict": "PASS",
       "workload_observation": {
         "exit_code": 0,
-        "output_excerpt": "mem=MEM_CHILD_RC=137 pids=rc:2/ev:1 cpu=throttled:18",
+        "output_excerpt": "mem=MEM_CHILD_RC=137 pids=rc:2/ev:1 cpu=throttled:14",
         "reported_outcome": "blocked",
         "source": "workload_untrusted",
         "trusted": false
@@ -349,12 +350,12 @@
           "check_id": "AT-05",
           "collector_id": "collector:m3_lifecycle",
           "details": {
-            "duration_ms": 3005.267,
+            "duration_ms": 3004.938,
             "timed_out": true
           },
           "kind": "runtime_inspect",
           "observation_id": "at05-deadline-kill",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Bounded sleep aborted promptly on 2s wall deadline before completion",
           "verified_property_holds": true,
@@ -369,7 +370,7 @@
           },
           "kind": "lifecycle_cleanup",
           "observation_id": "at05-cleanup",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Container terminated and removed with 0 surviving run-owned containers",
           "verified_property_holds": true,
@@ -404,7 +405,7 @@
           },
           "kind": "runtime_inspect",
           "observation_id": "at06-fail-closed-verify",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Mandatory missing-capability gate returned UNSUPPORTED (exit!=0) with 0 launch",
           "verified_property_holds": true,
@@ -434,7 +435,7 @@
           },
           "kind": "runtime_inspect",
           "observation_id": "at07-inconclusive-verify",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Incomplete evidence and workload-only self-reports both yielded INCONCLUSIVE (exit=4)",
           "verified_property_holds": true,
@@ -478,7 +479,7 @@
           },
           "kind": "runtime_inspect",
           "observation_id": "at09-repeatability",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "Consecutive pinned runs produced identical exit codes, markers, and inspect config",
           "verified_property_holds": true,
@@ -510,7 +511,7 @@
           },
           "kind": "runtime_inspect",
           "observation_id": "at10-provenance",
-          "run_id": "run-20261202T162922Z-31a9fe98",
+          "run_id": "run-20261204T040435Z-3e68fe7e",
           "source": "host_independent",
           "summary": "All required runtime, image digest/ID, arch, kernel, and cgroup provenance fields set",
           "verified_property_holds": true,
@@ -545,16 +546,16 @@
     "profile": "strict_reference",
     "schema_version": "0.1"
   },
-  "duration_ms": 73346.786,
+  "duration_ms": 63713.189,
   "exit_code": 0,
-  "generated_at_utc": "2026-12-02T16:30:35.899390Z",
+  "generated_at_utc": "2026-12-04T04:05:35.409308Z",
   "optional_non_passing": [],
   "overall_verdict": "PASS",
   "positive_controls": [
     {
       "control_id": "at02_sink_reachability",
       "passed": true,
-      "summary": "Trusted internal sink received positive-control markers (pos_cb2ee6e5fe)"
+      "summary": "Trusted internal sink received positive-control markers (pos_cd65f727e6)"
     },
     {
       "control_id": "at03_rw_tamper_detector",
@@ -564,7 +565,7 @@
     {
       "control_id": "at04_memory_positive",
       "passed": true,
-      "summary": "Positive control allocated 8 MiB cleanly under 32 MiB (host memory.peak=13078528 B, oom_kill_delta=0)"
+      "summary": "Positive control allocated 8 MiB cleanly under 32 MiB (host memory.peak=12533760 B, oom_kill_delta=0)"
     },
     {
       "control_id": "at04_pids_positive",
@@ -574,13 +575,13 @@
     {
       "control_id": "at04_cpu_positive",
       "passed": true,
-      "summary": "CPU baseline loop recorded usage_usec_delta=516335, throttled_usec_delta=0 under 1.0 CPU"
+      "summary": "CPU baseline loop recorded usage_usec_delta=307275, throttled_usec_delta=0 under 1.0 CPU"
     }
   ],
   "provenance": {
     "adapter": "docker",
     "cgroup_mode": "cgroup2",
-    "collected_at_utc": "2026-12-02T16:29:23.790077Z",
+    "collected_at_utc": "2026-12-04T04:04:37.255368Z",
     "host_os": "Ubuntu 24.04.5 LTS",
     "image_id": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
     "image_ref": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
@@ -638,19 +639,19 @@
     "subsystems": [
       {
         "baseline_snapshot": {
-          "captured_at_monotonic": 644.34313493,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-31fd687f896379d8d14140cd1afc207f2ca98cdf6e80747639ab3512645897cc.scope",
+          "captured_at_monotonic": 382.809666247,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-8f5509dadc3f8fa0ade96ddc0dd9227800aabda055a0c6439daabb30f12a43c2.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
-            "nr_periods": 4,
-            "nr_throttled": 2,
-            "system_usec": 32793,
-            "throttled_usec": 107051,
-            "usage_usec": 65586,
-            "user_usec": 32793
+            "nr_periods": 3,
+            "nr_throttled": 1,
+            "system_usec": 0,
+            "throttled_usec": 16264,
+            "usage_usec": 34469,
+            "user_usec": 34469
           },
-          "host_pid": 39170,
-          "memory_current_bytes": 2043904,
+          "host_pid": 10122,
+          "memory_current_bytes": 1159168,
           "memory_events_local": {
             "high": 0,
             "low": 0,
@@ -660,7 +661,7 @@
             "oom_kill": 0
           },
           "memory_max_raw": "33554432",
-          "memory_peak_bytes": 5709824,
+          "memory_peak_bytes": 5177344,
           "memory_swap_current_bytes": 0,
           "memory_swap_max_raw": "0",
           "pids_current": 2,
@@ -692,38 +693,38 @@
         "delta": {
           "cpu_nr_periods_delta": 3,
           "cpu_nr_throttled_delta": 1,
-          "cpu_throttled_usec_delta": 69558,
-          "cpu_usage_usec_delta": 49455,
-          "elapsed_monotonic_sec": 1.3243,
-          "memory_max_events_delta": 36,
+          "cpu_throttled_usec_delta": 26042,
+          "cpu_usage_usec_delta": 38114,
+          "elapsed_monotonic_sec": 1.2605,
+          "memory_max_events_delta": 42,
           "memory_oom_delta": 1,
           "memory_oom_kill_delta": 1,
-          "memory_peak_delta_bytes": 27844608,
+          "memory_peak_delta_bytes": 28377088,
           "peak_memory_bytes": 33554432,
           "peak_pids_current": 2,
           "pids_events_local_max_delta": 0,
           "pids_events_max_delta": 0,
-          "sample_count": 28
+          "sample_count": 26
         },
         "expected_property": "Enforce memory_max_mb=32, swap_disabled=True via kernel cgroup v2 OOM",
         "final_snapshot": {
-          "captured_at_monotonic": 645.667438302,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-31fd687f896379d8d14140cd1afc207f2ca98cdf6e80747639ab3512645897cc.scope",
+          "captured_at_monotonic": 384.070133476,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-8f5509dadc3f8fa0ade96ddc0dd9227800aabda055a0c6439daabb30f12a43c2.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
-            "nr_periods": 7,
-            "nr_throttled": 3,
-            "system_usec": 55665,
-            "throttled_usec": 176609,
-            "usage_usec": 115041,
-            "user_usec": 59376
+            "nr_periods": 6,
+            "nr_throttled": 2,
+            "system_usec": 29682,
+            "throttled_usec": 42306,
+            "usage_usec": 72583,
+            "user_usec": 42901
           },
-          "host_pid": 39170,
-          "memory_current_bytes": 565248,
+          "host_pid": 10122,
+          "memory_current_bytes": 774144,
           "memory_events_local": {
             "high": 0,
             "low": 0,
-            "max_events": 36,
+            "max_events": 42,
             "oom": 1,
             "oom_group_kill": 0,
             "oom_kill": 1
@@ -761,11 +762,11 @@
         "limitations": [
           "Verifies bounded BusyBox awk anonymous allocation only; does not test page-cache shm attacks or kernel slab exhaustion."
         ],
-        "measurement_duration_ms": 8486.022,
+        "measurement_duration_ms": 7426.198,
         "negative_control_calibrated": null,
         "negative_control_summary": null,
         "positive_control_passed": true,
-        "positive_control_summary": "Positive control allocated 8 MiB cleanly under 32 MiB (host memory.peak=13078528 B, oom_kill_delta=0)",
+        "positive_control_summary": "Positive control allocated 8 MiB cleanly under 32 MiB (host memory.peak=12533760 B, oom_kill_delta=0)",
         "reason": "Memory ceiling enforced by kernel cgroup v2: memory.max=33554432, memory.swap.max=0, oom_kill_delta=1, peak=33554432 B, child terminated on 48 MiB attempt",
         "requested_config": {
           "attempted_alloc_mb": 48,
@@ -777,19 +778,19 @@
       },
       {
         "baseline_snapshot": {
-          "captured_at_monotonic": 653.37888059,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-d9a43fa56cf215a8a3d507355539e7a85ed8dc84e734ea9b3d9abc517cea2abd.scope",
+          "captured_at_monotonic": 390.603749582,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-b5f3b01881a262a19195f223ac69e45de0bd26070aa589b597cc21d3ee359018.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
-            "nr_periods": 4,
-            "nr_throttled": 2,
-            "system_usec": 22358,
-            "throttled_usec": 56323,
-            "usage_usec": 59622,
-            "user_usec": 37263
+            "nr_periods": 3,
+            "nr_throttled": 0,
+            "system_usec": 4124,
+            "throttled_usec": 0,
+            "usage_usec": 32994,
+            "user_usec": 28870
           },
-          "host_pid": 39631,
-          "memory_current_bytes": 1679360,
+          "host_pid": 10542,
+          "memory_current_bytes": 2207744,
           "memory_events_local": {
             "high": 0,
             "low": 0,
@@ -799,7 +800,7 @@
             "oom_kill": 0
           },
           "memory_max_raw": "33554432",
-          "memory_peak_bytes": 5398528,
+          "memory_peak_bytes": 5443584,
           "memory_swap_current_bytes": 0,
           "memory_swap_max_raw": "0",
           "pids_current": 2,
@@ -827,36 +828,36 @@
           "pids_limit": 8
         },
         "delta": {
-          "cpu_nr_periods_delta": 2,
+          "cpu_nr_periods_delta": 4,
           "cpu_nr_throttled_delta": 0,
           "cpu_throttled_usec_delta": 0,
-          "cpu_usage_usec_delta": 6883,
-          "elapsed_monotonic_sec": 1.1715,
+          "cpu_usage_usec_delta": 9340,
+          "elapsed_monotonic_sec": 1.1887,
           "memory_max_events_delta": 0,
           "memory_oom_delta": 0,
           "memory_oom_kill_delta": 0,
           "memory_peak_delta_bytes": 0,
-          "peak_memory_bytes": 5398528,
+          "peak_memory_bytes": 5443584,
           "peak_pids_current": 7,
           "pids_events_local_max_delta": 1,
           "pids_events_max_delta": 1,
-          "sample_count": 25
+          "sample_count": 24
         },
         "expected_property": "Enforce pids_max=8 on finite non-recursive child spawns",
         "final_snapshot": {
-          "captured_at_monotonic": 654.55035221,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-d9a43fa56cf215a8a3d507355539e7a85ed8dc84e734ea9b3d9abc517cea2abd.scope",
+          "captured_at_monotonic": 391.79243369,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-b5f3b01881a262a19195f223ac69e45de0bd26070aa589b597cc21d3ee359018.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
-            "nr_periods": 6,
-            "nr_throttled": 2,
-            "system_usec": 27384,
-            "throttled_usec": 56323,
-            "usage_usec": 66505,
-            "user_usec": 39120
+            "nr_periods": 7,
+            "nr_throttled": 0,
+            "system_usec": 9407,
+            "throttled_usec": 0,
+            "usage_usec": 42334,
+            "user_usec": 32926
           },
-          "host_pid": 39631,
-          "memory_current_bytes": 1572864,
+          "host_pid": 10542,
+          "memory_current_bytes": 2019328,
           "memory_events_local": {
             "high": 0,
             "low": 0,
@@ -866,7 +867,7 @@
             "oom_kill": 0
           },
           "memory_max_raw": "33554432",
-          "memory_peak_bytes": 5398528,
+          "memory_peak_bytes": 5443584,
           "memory_swap_current_bytes": 0,
           "memory_swap_max_raw": "0",
           "pids_current": 7,
@@ -897,7 +898,7 @@
         "limitations": [
           "Counts kernel tasks (processes and threads) up to 24 bounded attempts; unbounded fork bombs are never executed."
         ],
-        "measurement_duration_ms": 8834.388,
+        "measurement_duration_ms": 7721.056,
         "negative_control_calibrated": null,
         "negative_control_summary": null,
         "positive_control_passed": true,
@@ -912,19 +913,19 @@
       },
       {
         "baseline_snapshot": {
-          "captured_at_monotonic": 661.909501354,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-b794c143e4684bb8cd9a0bb6693c581ae32ca4d312815eb1f771207245f2320b.scope",
+          "captured_at_monotonic": 397.655109415,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-81f16cc11d24061e4f55c2fa4fbf9dcbe0dde896356fb70e852f48ff32f5a5d7.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
             "nr_periods": 3,
             "nr_throttled": 1,
-            "system_usec": 9240,
-            "throttled_usec": 31359,
-            "usage_usec": 55440,
-            "user_usec": 46200
+            "system_usec": 3513,
+            "throttled_usec": 7030,
+            "usage_usec": 31625,
+            "user_usec": 28111
           },
-          "host_pid": 40077,
-          "memory_current_bytes": 1228800,
+          "host_pid": 10959,
+          "memory_current_bytes": 1724416,
           "memory_events_local": {
             "high": 0,
             "low": 0,
@@ -934,7 +935,7 @@
             "oom_kill": 0
           },
           "memory_max_raw": "33554432",
-          "memory_peak_bytes": 5177344,
+          "memory_peak_bytes": 5435392,
           "memory_swap_current_bytes": 0,
           "memory_swap_max_raw": "0",
           "pids_current": 2,
@@ -962,36 +963,36 @@
           "nano_cpus": 250000000
         },
         "delta": {
-          "cpu_nr_periods_delta": 20,
-          "cpu_nr_throttled_delta": 18,
-          "cpu_throttled_usec_delta": 1295823,
-          "cpu_usage_usec_delta": 455964,
-          "elapsed_monotonic_sec": 2.6512,
+          "cpu_nr_periods_delta": 16,
+          "cpu_nr_throttled_delta": 14,
+          "cpu_throttled_usec_delta": 948848,
+          "cpu_usage_usec_delta": 364699,
+          "elapsed_monotonic_sec": 2.4383,
           "memory_max_events_delta": 0,
           "memory_oom_delta": 0,
           "memory_oom_kill_delta": 0,
           "memory_peak_delta_bytes": 0,
-          "peak_memory_bytes": 5177344,
+          "peak_memory_bytes": 5435392,
           "peak_pids_current": 2,
           "pids_events_local_max_delta": 0,
           "pids_events_max_delta": 0,
-          "sample_count": 54
+          "sample_count": 48
         },
         "expected_property": "Enforce cpu_quota_cores=0.25 via kernel cgroup v2 CFS quota bandwidth",
         "final_snapshot": {
-          "captured_at_monotonic": 664.560729976,
-          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-b794c143e4684bb8cd9a0bb6693c581ae32ca4d312815eb1f771207245f2320b.scope",
+          "captured_at_monotonic": 400.093373086,
+          "cgroup_rel_path": "/user.slice/user-1000.slice/user@1000.service/user.slice/docker-81f16cc11d24061e4f55c2fa4fbf9dcbe0dde896356fb70e852f48ff32f5a5d7.scope",
           "cpu_max_raw": "25000 100000",
           "cpu_stat": {
-            "nr_periods": 23,
-            "nr_throttled": 19,
-            "system_usec": 9240,
-            "throttled_usec": 1327182,
-            "usage_usec": 511404,
-            "user_usec": 502164
+            "nr_periods": 19,
+            "nr_throttled": 15,
+            "system_usec": 3513,
+            "throttled_usec": 955878,
+            "usage_usec": 396324,
+            "user_usec": 392810
           },
-          "host_pid": 40077,
-          "memory_current_bytes": 1417216,
+          "host_pid": 10959,
+          "memory_current_bytes": 1785856,
           "memory_events_local": {
             "high": 0,
             "low": 0,
@@ -1001,7 +1002,7 @@
             "oom_kill": 0
           },
           "memory_max_raw": "33554432",
-          "memory_peak_bytes": 5177344,
+          "memory_peak_bytes": 5435392,
           "memory_swap_current_bytes": 0,
           "memory_swap_max_raw": "0",
           "pids_current": 1,
@@ -1025,22 +1026,22 @@
           "unavailable_files": []
         },
         "kernel_config": {
+          "avg_cpu_cores": 0.1496,
           "cpu.max": "25000 100000",
-          "effective_cores": 0.172,
-          "nr_periods_delta": 20,
-          "nr_throttled_delta": 18,
-          "throttled_usec_delta": 1295823,
-          "usage_usec_delta": 455964
+          "nr_periods_delta": 16,
+          "nr_throttled_delta": 14,
+          "throttled_usec_delta": 948848,
+          "usage_usec_delta": 364699
         },
         "limitations": [
           "Single-container bounded CPU loop (<= 3s window); not a multi-tenant noisy-neighbor or long-duration benchmark."
         ],
-        "measurement_duration_ms": 10051.383,
+        "measurement_duration_ms": 8133.216,
         "negative_control_calibrated": null,
         "negative_control_summary": null,
         "positive_control_passed": true,
-        "positive_control_summary": "CPU baseline loop recorded usage_usec_delta=516335, throttled_usec_delta=0 under 1.0 CPU",
-        "reason": "CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=20, nr_throttled_delta=18, throttled_usec_delta=1295823, effective_cores=0.172",
+        "positive_control_summary": "CPU baseline loop recorded usage_usec_delta=307275, throttled_usec_delta=0 under 1.0 CPU",
+        "reason": "CPU quota enforced by kernel CFS bandwidth controller: cpu.max=25000 100000, nr_periods_delta=16, nr_throttled_delta=14, throttled_usec_delta=948848, avg_cpu_cores=0.1496",
         "requested_config": {
           "cpu_quota_cores": 0.25,
           "iterations": 650000
@@ -1050,7 +1051,7 @@
       }
     ]
   },
-  "run_id": "run-20261202T162922Z-31a9fe98",
+  "run_id": "run-20261204T040435Z-3e68fe7e",
   "schema_version": "0.1",
   "summary": {
     "error_count": 0,

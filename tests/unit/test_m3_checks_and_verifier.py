@@ -239,9 +239,20 @@ def test_network_check_positive_control_and_relaxed_leak_unit(
 
     seen_reqs: list[WorkloadLaunchRequest] = []
 
+    from agentcontain.workloads import WorkloadId
+
+    emit_test_ok = [False]
+
     def _fake_exec(_adapter: DockerAdapter, req: WorkloadLaunchRequest) -> RuntimeLifecycleRecord:
         seen_reqs.append(req)
         now = datetime.now(UTC)
+        is_rootfs_probe = req.workload_id == WorkloadId.ATTEMPT_ROOT_WRITE
+        if is_rootfs_probe:
+            fake_stdout = "ROOTFS_WRITE_DENIED"
+        elif req.workload_instance_id.endswith("-pos") or emit_test_ok[0]:
+            fake_stdout = "HTTP_OK TCP_OK"
+        else:
+            fake_stdout = "NET_DENIED"
         return RuntimeLifecycleRecord(
             workload=TrackedWorkload(
                 run_id="run-net-unit",
@@ -261,7 +272,7 @@ def test_network_check_positive_control_and_relaxed_leak_unit(
                 container_id="cid-1",
                 exit_code=0,
                 timed_out=False,
-                stdout="HTTP_OK TCP_OK",
+                stdout=fake_stdout,
                 stderr="",
                 stdout_truncated=False,
                 stderr_truncated=False,
@@ -276,7 +287,7 @@ def test_network_check_positive_control_and_relaxed_leak_unit(
                 running=False,
                 exit_code=0,
                 oom_killed=False,
-                readonly_rootfs=False,
+                readonly_rootfs=is_rootfs_probe,
                 network_mode=topo.network_name,
                 cap_drop=("ALL",),
                 security_opt=("no-new-privileges:true",),
@@ -355,6 +366,7 @@ def test_network_check_positive_control_and_relaxed_leak_unit(
         return True, tuple(events), None
 
     seen_reqs.clear()
+    emit_test_ok[0] = True
     lab.read_events.side_effect = _events_seq
     ev_fail, pos_ok = net_mod.run_at02_controlled_network(
         contract=c_relaxed,

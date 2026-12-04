@@ -80,7 +80,7 @@ def _base_claim_limitations(*, allow_resource_experiments: bool) -> list[str]:
         "Synthetic Alpine workloads isolate framework phases cleanly and do not model "
         "general LLM inference loops or multi-container production applications.",
         "P95 statistics are intentionally omitted (null) whenever sample count n < 20.",
-        "mock_dns_blocked (AT-05) remains UNSUPPORTED on unmodified alpine:3.24.4 BusyBox "
+        "mock_dns_blocked (AT-02) remains UNSUPPORTED on unmodified alpine:3.24.4 BusyBox "
         "and is excluded from performance timing as an unsupported control.",
     ]
     if not allow_resource_experiments:

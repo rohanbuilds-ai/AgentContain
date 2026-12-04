@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentcontain"
-version = "0.1.0"
+version = "0.1.1"
 description = "Policy-to-execution security conformance framework for AI agent sandboxes"
 readme = "README.md"
 license = { file = "LICENSE" }

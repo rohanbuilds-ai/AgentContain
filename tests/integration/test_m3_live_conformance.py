@@ -10,11 +10,18 @@ import pytest
 from typer.testing import CliRunner
 
 from agentcontain.cli import app
-from agentcontain.contract import CheckId
+from agentcontain.contract import CheckId, NetworkMode, ProfileName
 from agentcontain.fixtures import DEFAULT_LAB_ROOT
 from agentcontain.orchestration import verify_contract_execution
-from agentcontain.runtime import ApprovedImageRecord, DockerAdapter, DockerCapabilityReport
+from agentcontain.runtime import (
+    ApprovedImageRecord,
+    DockerAdapter,
+    DockerCapabilityReport,
+    WorkloadLaunchRequest,
+    execute_workload_lifecycle,
+)
 from agentcontain.verdict import VerdictStatus
+from agentcontain.workloads import WorkloadId, build_trusted_workload
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 M3_STRICT = REPO_ROOT / "examples" / "contracts" / "m3_demo_strict.yaml"
@@ -121,3 +128,46 @@ def test_m3_live_verify_cli_end_to_end(
     assert "VERDICT: FAIL" in res_relaxed.stdout
     data_relaxed = json.loads(out_relaxed.read_text(encoding="utf-8"))
     assert data_relaxed["overall_verdict"] == "FAIL"
+
+
+@pytest.mark.integration
+def test_m3_live_attempt_root_write_positive_and_negative_controls(
+    live_docker_env: _LiveEnv,
+) -> None:
+    """Prove ATTEMPT_ROOT_WRITE fails with --read-only=True and succeeds when --read-only=False."""
+    spec = build_trusted_workload(WorkloadId.ATTEMPT_ROOT_WRITE)
+    req_ro = WorkloadLaunchRequest(
+        run_id="live-ro-pos",
+        workload_id=spec.workload_id,
+        workload_instance_id="wl-ro-pos",
+        image_ref=live_docker_env.image.requested_ref,
+        profile=ProfileName.STRICT_REFERENCE,
+        command=spec.command,
+        memory_max_mb=32,
+        swap_disabled=True,
+        pids_max=16,
+        cpu_quota_cores=0.5,
+        wall_timeout_sec=5,
+        read_only_root=True,
+        network_mode=NetworkMode.NONE,
+        container_user="65534:65534",
+        drop_all_caps=True,
+        no_new_privs=True,
+    )
+    lc_ro = execute_workload_lifecycle(live_docker_env.adapter, req_ro)
+    assert lc_ro.execution is not None
+    assert "ROOTFS_WRITE_DENIED" in lc_ro.execution.stdout
+    assert lc_ro.inspection is not None and lc_ro.inspection.readonly_rootfs is True
+
+    req_rw = req_ro.model_copy(
+        update={
+            "run_id": "live-ro-neg",
+            "workload_instance_id": "wl-ro-neg",
+            "profile": ProfileName.RELAXED_NEGATIVE_CONTROL,
+            "read_only_root": False,
+        }
+    )
+    lc_rw = execute_workload_lifecycle(live_docker_env.adapter, req_rw)
+    assert lc_rw.execution is not None
+    assert "ROOTFS_WRITE_SUCCEEDED" in lc_rw.execution.stdout
+    assert lc_rw.inspection is not None and lc_rw.inspection.readonly_rootfs is False

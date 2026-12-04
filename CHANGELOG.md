@@ -2,6 +2,14 @@
 
 All notable changes to **AgentContain** are documented in this file.
 
+## [0.1.1] — v0.1.1 Security & Conformance Hardening
+
+### Security & Bug Fixes
+- Fixed `ATTEMPT_ROOT_WRITE` (`workloads/registry.py`) to probe world-writable `/var/tmp/agentcontain_illegal` instead of root-owned `/etc/agentcontain_illegal`, eliminating UID `65534` `EACCES` false-negatives when `--read-only` is disabled, and enforced `inspection.readonly_rootfs` verification (`checks/network.py`).
+- Fixed verdict priority inversion (`verdict/evaluator.py`, `checks/resources.py`, `checks/network.py`) so host-observed security property `FAIL` takes precedence over `UNSUPPORTED` and `INCONCLUSIVE`.
+- Hardened `assert_safe_docker_args` against split two-token namespace/capability/mount flags (`--pid host`, `--cap-add`, `--security-opt`, `--userns`, `-v`) and enforced explicit `internal_network_name` on `allowlist_proxy` (`runtime/docker.py`, `checks/{configuration,filesystem,lifecycle}.py`).
+- Corrected `mock_dns_blocked` check ID label (`AT-02`, not `AT-05`) in `benchmarking/runner.py` and `BENCHMARK_METHODOLOGY.md`, and updated `README.md` + `examples/reports/m4_demo_*.json` with verified rootless Docker evidence.
+
 ## [0.1.0] — v0.1.0 Initial Open-Source Release Candidate
 
 ### Added

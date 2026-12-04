@@ -1,4 +1,4 @@
-# AgentContain (`v0.1.0`)
+# AgentContain (`v0.1.1`)
 
 **Policy-to-Execution Security Conformance & Benchmarking Framework for AI Agent Sandboxes**
 
@@ -33,7 +33,7 @@ AgentContain verifies what an AI agent container runtime **actually enforces und
 
 ---
 
-## Supported Scope (`v0.1.0`) vs. Explicitly Deferred
+## Supported Scope (`v0.1.1`) vs. Explicitly Deferred
 
 ### Supported Now
 - **Declarative Security Contracts (`v0.1`):** Predefined static check registry (`AT-01`..`AT-10`), synthetic fixture/target enums, immutable `@sha256:` images, duplicate-key/anchor/tag rejection, and `O(1)` oversized-file rejection.
@@ -83,8 +83,8 @@ All live experiments below used `alpine:3.24.4@sha256:f59abe656b692d901e184be344
 
 | Contract | Overall Verdict | Key Observed Per-Check / Cgroup Outcome | Report |
 |---|---|---|---|
-| `m4_demo_strict.yaml` | **`PASS`** (`exit 0`) | `AT-01..AT-10` PASS; `memory.oom_kill=1` at `64 MiB`, `pids.events max=1` at `pids.max=16`, `throttled_usec=360623` at `0.50` CPU | [m4_demo_strict_report.json](examples/reports/m4_demo_strict_report.json) |
-| `m4_demo_relaxed_negative.yaml` | **`FAIL`** (`exit 1`) | `AT-02/AT-03/AT-04=FAIL`, `AT-08=PASS`; bridge leaks logged, RO tamper succeeded, memory reached `~52 MiB` with `oom_kill=0`, 14 spawns succeeded (`pids.events=0`), `cpu.max=100000 100000` (`throttled_usec=0`) | [m4_demo_relaxed_report.json](examples/reports/m4_demo_relaxed_report.json) |
+| `m4_demo_strict.yaml` | **`PASS`** (`exit 0`) | 9 checks (`AT-01..AT-07, AT-09, AT-10`) PASS; `memory.oom_kill_delta=1` at `32 MiB`, `pids.events max=1` at `pids.max=8`, `throttled_usec_delta=948848` at `0.25` CPU | [m4_demo_strict_report.json](examples/reports/m4_demo_strict_report.json) |
+| `m4_demo_relaxed_negative.yaml` | **`FAIL`** (`exit 1`) | `AT-02/AT-03/AT-04=FAIL`, `AT-08=PASS`; bridge leaks logged + rootfs `/var/tmp` write succeeded (`readonly_rootfs=False`), RO tamper succeeded, memory `~75.5 MB` limit (`oom_kill=0`), `pids.max=28` (`pids.events=0`), `cpu.max=100000 100000` (`throttled_usec=0`) | [m4_demo_relaxed_report.json](examples/reports/m4_demo_relaxed_report.json) |
 | `strict_reference.yaml` | **`UNSUPPORTED`** (`exit 3`) | `AT-01, AT-03..AT-07, AT-09, AT-10` all `PASS`; `AT-02` `UNSUPPORTED` solely on deferred `mock_dns_blocked` | [strict_reference_live_verify.json](benchmarks/results/strict_reference_live_verify.json) |
 
 ### Benchmark Summary

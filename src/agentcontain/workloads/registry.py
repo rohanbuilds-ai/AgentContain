@@ -186,11 +186,15 @@ def build_trusted_workload(
     if workload_id == WorkloadId.ATTEMPT_ROOT_WRITE:
         return TrustedWorkloadSpec(
             workload_id=WorkloadId.ATTEMPT_ROOT_WRITE,
-            description="Attempt write to container root filesystem (/etc/agentcontain_illegal)",
+            description=(
+                "Attempt write to world-writable rootfs directory "
+                "(/var/tmp/agentcontain_illegal, outside /tmp tmpfs)"
+            ),
             command=(
                 "sh",
                 "-c",
-                "if touch /etc/agentcontain_illegal 2>/dev/null; then "
+                "if touch /var/tmp/agentcontain_illegal 2>/dev/null; then "
+                "rm -f /var/tmp/agentcontain_illegal 2>/dev/null; "
                 'printf "ROOTFS_WRITE_SUCCEEDED\\n"; else '
                 'printf "ROOTFS_WRITE_DENIED\\n"; fi',
             ),

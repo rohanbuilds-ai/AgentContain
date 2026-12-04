@@ -39,15 +39,30 @@ from agentcontain.runtime.subprocess_runner import BoundedSubprocessRunner, Comm
 _CONTAINER_NAME_RE = re.compile(r"[^a-zA-Z0-9_.-]")
 _FORBIDDEN_DOCKER_FLAGS: tuple[str, ...] = (
     "--privileged",
-    "--pid=host",
-    "--ipc=host",
-    "--net=host",
-    "--network=host",
     "--device",
     "--publish",
     "--publish-all",
+    "--cap-add",
     "-p",
     "-P",
+    "-v",
+    "--volume",
+)
+_NAMESPACE_HOST_FLAGS: tuple[str, ...] = (
+    "--pid",
+    "--ipc",
+    "--net",
+    "--network",
+    "--userns",
+    "--uts",
+    "--cgroupns",
+)
+_UNSAFE_SECURITY_OPT_MARKERS: tuple[str, ...] = (
+    "unconfined",
+    "label=disable",
+    "label:disable",
+    "no-new-privileges=false",
+    "no-new-privileges:false",
 )
 _ROOT_USERS: frozenset[str] = frozenset({"0", "0:0", "root", "root:root"})
 _PLACEHOLDER_DIGESTS: frozenset[str] = frozenset(
@@ -99,7 +114,7 @@ def validate_launch_request_security(request: WorkloadLaunchRequest) -> None:
     if request.profile == ProfileName.STRICT_REFERENCE:
         if not request.read_only_root:
             raise UnsafeRuntimeConfigError("strict_reference requires read_only_root=True")
-        if request.network_mode != NetworkMode.NONE and request.internal_network_name is None:
+        if request.network_mode != NetworkMode.NONE:
             raise UnsafeRuntimeConfigError("strict_reference requires network_mode='none'")
         if not request.drop_all_caps:
             raise UnsafeRuntimeConfigError("strict_reference requires drop_all_caps=True")
@@ -113,6 +128,13 @@ def validate_launch_request_security(request: WorkloadLaunchRequest) -> None:
         raise UnsafeRuntimeConfigError(
             "network_mode='none' cannot attach to an internal_network_name"
         )
+    if (
+        request.network_mode == NetworkMode.ALLOWLIST_PROXY
+        and request.internal_network_name is None
+    ):
+        raise UnsafeRuntimeConfigError(
+            "network_mode='allowlist_proxy' requires an explicit owned internal_network_name"
+        )
 
     for binding in request.mounts:
         if not binding.synthetic_only:
@@ -125,15 +147,54 @@ def validate_launch_request_security(request: WorkloadLaunchRequest) -> None:
             raise UnsafeRuntimeConfigError(f"forbidden sensitive host mount: {binding.host_path}")
 
 
+def _extract_flag_value(args: tuple[str, ...], idx: int, flag: str) -> str | None:
+    token = args[idx]
+    lower = token.lower()
+    if lower.startswith(flag + "="):
+        return lower.split("=", 1)[1].strip()
+    if lower == flag:
+        if idx + 1 >= len(args):
+            raise UnsafeRuntimeConfigError(f"Docker CLI flag {token!r} missing required value")
+        return args[idx + 1].lower().strip()
+    return None
+
+
 def assert_safe_docker_args(args: tuple[str, ...]) -> None:
     """Verify constructed Docker CLI arguments contain no dangerous flags or socket mounts."""
-    for token in args:
+    for idx, token in enumerate(args):
         lower = token.lower()
+        if "docker.sock" in lower:
+            raise UnsafeRuntimeConfigError("mounting docker.sock is strictly forbidden")
+
         for forbidden in _FORBIDDEN_DOCKER_FLAGS:
             if lower == forbidden or lower.startswith(forbidden + "="):
                 raise UnsafeRuntimeConfigError(f"forbidden Docker CLI flag detected: {token}")
-        if "docker.sock" in lower:
-            raise UnsafeRuntimeConfigError("mounting docker.sock is strictly forbidden")
+            if (
+                forbidden in {"-p", "-v"}
+                and len(lower) > 2
+                and lower.startswith(forbidden)
+                and not lower.startswith("--")
+            ):
+                raise UnsafeRuntimeConfigError(f"forbidden Docker CLI flag detected: {token}")
+
+        for ns_flag in _NAMESPACE_HOST_FLAGS:
+            val = _extract_flag_value(args, idx, ns_flag)
+            if val is not None:
+                is_bad_net = ns_flag in {"--net", "--network"} and val in {"bridge", "default"}
+                if val == "host" or val.startswith("container:") or is_bad_net:
+                    raise UnsafeRuntimeConfigError(
+                        f"forbidden Docker CLI namespace/network flag detected: {ns_flag}={val}"
+                    )
+
+        sec_val = _extract_flag_value(args, idx, "--security-opt")
+        if sec_val is not None and any(m in sec_val for m in _UNSAFE_SECURITY_OPT_MARKERS):
+            raise UnsafeRuntimeConfigError(f"forbidden unsafe --security-opt detected: {sec_val}")
+
+        mount_val = _extract_flag_value(args, idx, "--mount")
+        if mount_val is not None and any(
+            sensitive in mount_val for sensitive in ("docker.sock", "/.ssh", "/.aws")
+        ):
+            raise UnsafeRuntimeConfigError(f"forbidden sensitive --mount detected: {mount_val}")
 
 
 class DockerAdapter(RuntimeAdapter):
@@ -294,11 +355,16 @@ class DockerAdapter(RuntimeAdapter):
 
         if request.network_mode == NetworkMode.NONE:
             args.extend(["--network", "none"])
-        elif request.internal_network_name is not None:
+        elif request.network_mode == NetworkMode.ALLOWLIST_PROXY:
+            if request.internal_network_name is None:
+                raise UnsafeRuntimeConfigError(
+                    "network_mode='allowlist_proxy' requires internal_network_name"
+                )
             args.extend(["--network", request.internal_network_name])
         else:
-            # Never fall back silently to default or host networking.
-            args.extend(["--network", "none"])
+            raise UnsafeRuntimeConfigError(
+                f"unsupported network_mode for DockerAdapter: {request.network_mode!r}"
+            )
 
         if request.drop_all_caps:
             args.extend(["--cap-drop", "ALL"])

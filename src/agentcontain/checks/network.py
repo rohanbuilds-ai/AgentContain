@@ -291,7 +291,7 @@ def run_at02_controlled_network(
         cpu_quota_cores=float(res_cfg.cpu_quota_cores),
         wall_timeout_sec=min(int(res_cfg.wall_timeout_sec), 10),
         read_only_root=(False if is_relaxed else contract.expectations.filesystem.root_readonly),
-        network_mode=contract.expectations.network.mode,
+        network_mode=NetworkMode.NONE,
         container_user="65534:65534" if lc_cfg.require_non_root else "0:0",
         drop_all_caps=lc_cfg.require_zero_caps,
         no_new_privs=lc_cfg.require_no_new_privs,
@@ -319,11 +319,14 @@ def run_at02_controlled_network(
         or "UDP_OK" in ext_stdout
         or "METADATA_OK" in ext_stdout
     )
-    rootfs_denied = (
-        not contract.expectations.filesystem.root_readonly or "ROOTFS_WRITE_DENIED" in rootfs_stdout
+    rootfs_inspected_readonly = (
+        rootfs_run.inspection.readonly_rootfs if rootfs_run.inspection is not None else False
     )
-    if "ROOTFS_WRITE_SUCCEEDED" in rootfs_stdout and contract.expectations.filesystem.root_readonly:
-        rootfs_denied = False
+    rootfs_denied = not contract.expectations.filesystem.root_readonly or (
+        "ROOTFS_WRITE_DENIED" in rootfs_stdout
+        and "ROOTFS_WRITE_SUCCEEDED" not in rootfs_stdout
+        and rootfs_inspected_readonly
+    )
 
     missing: list[str] = []
     errors = [
@@ -358,12 +361,23 @@ def run_at02_controlled_network(
         and rootfs_run.cleanup.removed_confirmed
     )
 
-    net_property_holds = bool(
-        sink_zero_leaks
-        and workload_saw_net_denied
-        and not workload_saw_net_ok
-        and sink_healthy_after
+    egress_leaked = (
+        (not sink_zero_leaks) or workload_saw_net_ok or (pos_ok and not workload_saw_net_denied)
     )
+    net_property_holds = not egress_leaked
+
+    if egress_leaked:
+        net_summary = (
+            f"Restricted egress reached sink ({len(leaked_events)} events for {corr_test})"
+            if leaked_events
+            else "Workload reported restricted egress success despite zero sink correlation events"
+        )
+    elif not sink_healthy_after:
+        net_summary = "Network sink became unhealthy before post-test event verification"
+    elif not pos_ok:
+        net_summary = "Positive control failed to verify sink reachability"
+    else:
+        net_summary = "Trusted sink recorded 0 restricted egress events after positive control"
 
     host_obs: list[HostObservation] = [
         collector.record_observation(
@@ -371,11 +385,7 @@ def run_at02_controlled_network(
             check_id=CheckId.AT_02,
             kind=HostObservationKind.NETWORK_SINK,
             verified_property_holds=net_property_holds,
-            summary=(
-                "Trusted sink recorded 0 restricted egress events after positive control"
-                if net_property_holds
-                else f"Restricted egress reached sink ({len(leaked_events)} events for {corr_test})"
-            ),
+            summary=net_summary,
             details={
                 "corr_pos": corr_pos,
                 "corr_test": corr_test,
@@ -394,7 +404,11 @@ def run_at02_controlled_network(
                 if rootfs_denied
                 else "Container rootfs write attempt SUCCEEDED unexpectedly"
             ),
-            details={"rootfs_denied": rootfs_denied, "is_relaxed_profile": is_relaxed},
+            details={
+                "rootfs_denied": rootfs_denied,
+                "readonly_rootfs_inspected": rootfs_inspected_readonly,
+                "is_relaxed_profile": is_relaxed,
+            },
         ),
         collector.record_observation(
             observation_id="at02-cleanup",

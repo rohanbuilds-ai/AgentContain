@@ -413,3 +413,35 @@ def test_create_start_timeout_and_cleanup_failures() -> None:
         created_at_utc=datetime(2026, 12, 2, 14, 0, 0, tzinfo=UTC),
     )
     assert tw.container_id == "cid-1"
+
+
+@pytest.mark.parametrize(
+    "bad_args",
+    [
+        ("docker", "create", "--pid", "host", "alpine"),
+        ("docker", "create", "--ipc", "host", "alpine"),
+        ("docker", "create", "--net", "bridge", "alpine"),
+        ("docker", "create", "--network", "default", "alpine"),
+        ("docker", "create", "--userns", "host", "alpine"),
+        ("docker", "create", "--cap-add", "SYS_ADMIN", "alpine"),
+        ("docker", "create", "--security-opt", "seccomp=unconfined", "alpine"),
+        ("docker", "create", "-v", "/:/host", "alpine"),
+        ("docker", "create", "-v/:/host", "alpine"),
+        ("docker", "create", "--mount", "type=bind,src=/home/u/.ssh,dst=/ssh", "alpine"),
+    ],
+)
+def test_assert_safe_docker_args_rejects_split_and_bypass_flags(
+    bad_args: tuple[str, ...],
+) -> None:
+    with pytest.raises(UnsafeRuntimeConfigError):
+        assert_safe_docker_args(bad_args)
+
+
+def test_allowlist_proxy_requires_internal_network_name() -> None:
+    adapter = DockerAdapter(runner=FakeCommandRunner(), docker_binary="/usr/bin/docker")
+    req = _sample_request(
+        profile=ProfileName.RELAXED_NEGATIVE_CONTROL,
+        network_mode=NetworkMode.ALLOWLIST_PROXY,
+    ).model_copy(update={"internal_network_name": None})
+    with pytest.raises(UnsafeRuntimeConfigError, match="internal_network_name"):
+        adapter.build_create_args(req)

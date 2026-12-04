@@ -304,3 +304,24 @@ def test_non_passing_mandatory_always_blocks(blocking_verdict: VerdictStatus) ->
     agg = aggregate_evaluations(evals)
     assert agg.overall_verdict != VerdictStatus.PASS
     assert agg.exit_code != 0
+
+
+def test_evaluate_check_fail_beats_unsupported_and_incomplete_evidence() -> None:
+    check = DeclaredCheck(check_id=CheckId.AT_04, severity=Severity.MANDATORY)
+    ev = EvidenceRecord(
+        check_id=CheckId.AT_04,
+        run_id="run-1",
+        workload_id="wl-1",
+        expected_behavior="Memory and CPU bounded",
+        host_observations=(_host_obs(False, check_id=CheckId.AT_04),),
+        capability_limitations=("cpu_quota_cores > 0.70 unsupported",),
+        collection_errors=("partial collection note",),
+        completeness=EvidenceCompleteness(
+            is_complete=False,
+            missing_items=("cpu.stat",),
+        ),
+        provenance=_prov(),
+    )
+    res = evaluate_check(check, ev)
+    assert res.verdict == VerdictStatus.FAIL
+    assert res.evidence_complete is False

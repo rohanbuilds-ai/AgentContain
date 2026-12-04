@@ -8,7 +8,7 @@ import stat
 from dataclasses import dataclass
 from pathlib import Path
 
-from agentcontain.contract.models import AgentContainContract, CheckId, MountMode
+from agentcontain.contract.models import AgentContainContract, CheckId, MountMode, NetworkMode
 from agentcontain.evidence import (
     EvidenceCompleteness,
     EvidenceProvenance,
@@ -98,7 +98,7 @@ def _base_request(
             if read_only_root is None
             else read_only_root
         ),
-        network_mode=contract.expectations.network.mode,
+        network_mode=NetworkMode.NONE,
         container_user="65534:65534" if lc.require_non_root else "0:0",
         drop_all_caps=lc.require_zero_caps,
         no_new_privs=lc.require_no_new_privs,

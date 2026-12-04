@@ -126,4 +126,4 @@ Measurements gathered under this protocol apply strictly to:
 - **Host:** Windows 11 + WSL2 Ubuntu 24.04 (`MemTotal ~ 7.78 GiB`), single local developer machine
 - **Runtime:** Local rootless Docker (`29.x`, `systemd` cgroup v2 driver, `cgroupns`, built-in `seccomp`, AppArmor disabled on host)
 - **Workload:** Synthetic deterministic Alpine `3.24.4` probes — not multi-container production microservices or gVisor/Firecracker/Kata runtimes
-- **DNS coverage:** `mock_dns_blocked` (`AT-05`) remains `UNSUPPORTED` on unmodified `alpine:3.24.4` BusyBox (confirmed in pre-campaign feasibility check) and is never benchmarked as supported.
+- **DNS coverage:** `mock_dns_blocked` (`AT-02`) remains `UNSUPPORTED` on unmodified `alpine:3.24.4` BusyBox (confirmed in pre-campaign feasibility check) and is never benchmarked as supported.

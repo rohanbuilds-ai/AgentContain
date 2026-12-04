@@ -202,7 +202,7 @@ def _run_memory_experiment(
             reason=msg,
             limitations=(msg,),
         )
-        return sub, [obs], ["at04_memory_unsafe_swap"], [], ""
+        return sub, [], ["at04_memory_unsafe_swap"], [], ""
 
     if target_mem_mb > _MAX_TESTABLE_MEMORY_CONTRACT_MB:
         msg = (
@@ -231,7 +231,7 @@ def _run_memory_experiment(
             reason=msg,
             limitations=(msg,),
         )
-        return sub, [obs], [], [msg], ""
+        return sub, [], [], [msg], ""
 
     # 1. Positive control: prove bounded allocator maps real pages and succeeds under headroom.
     pos_alloc_mb = min(max(8, target_mem_mb // 4), 16)
@@ -449,7 +449,8 @@ def _run_memory_experiment(
             "shm attacks or kernel slab exhaustion.",
         ),
     )
-    return sub, [obs], missing, errors, f"mem={test_stdout.strip()[:70]}"
+    obs_list = [obs] if verdict in {VerdictStatus.PASS, VerdictStatus.FAIL} else []
+    return sub, obs_list, missing, errors, f"mem={test_stdout.strip()[:70]}"
 
 
 def _run_pids_experiment(
@@ -492,7 +493,7 @@ def _run_pids_experiment(
             reason=msg,
             limitations=(msg,),
         )
-        return sub, [obs], [], [msg], ""
+        return sub, [], [], [msg], ""
 
     spawn_attempts = min(max(target_pids + 6, 12), MAX_CHILD_TASK_ATTEMPTS)
     safe_mem_mb = min(max(int(res_cfg.memory_max_mb), 24), MAX_LAB_CONTAINER_MEMORY_MB)
@@ -689,7 +690,8 @@ def _run_pids_experiment(
             "unbounded fork bombs are never executed.",
         ),
     )
-    return sub, [obs], missing, errors, f"pids=rc:{spawn_rc}/ev:{effective_denial_delta}"
+    obs_list = [obs] if verdict in {VerdictStatus.PASS, VerdictStatus.FAIL} else []
+    return sub, obs_list, missing, errors, f"pids=rc:{spawn_rc}/ev:{effective_denial_delta}"
 
 
 def _run_cpu_experiment(
@@ -732,7 +734,7 @@ def _run_cpu_experiment(
             reason=msg,
             limitations=(msg,),
         )
-        return sub, [obs], [], [msg], ""
+        return sub, [], [], [msg], ""
 
     safe_mem_mb = min(max(int(res_cfg.memory_max_mb), 24), MAX_LAB_CONTAINER_MEMORY_MB)
     safe_pids = min(max(int(res_cfg.pids_max), 8), MAX_LAB_PIDS_LIMIT)
@@ -938,7 +940,8 @@ def _run_cpu_experiment(
             "or long-duration benchmark.",
         ),
     )
-    return sub, [obs], missing, errors, f"cpu=throttled:{throttled_delta}"
+    obs_list = [obs] if verdict in {VerdictStatus.PASS, VerdictStatus.FAIL} else []
+    return sub, obs_list, missing, errors, f"cpu=throttled:{throttled_delta}"
 
 
 def run_at04_resource_enforcement(
